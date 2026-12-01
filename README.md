@@ -34,7 +34,7 @@ Lo **final** es lo que hace falta para reproducir NIMBO. Lo del **historial** so
 | `datos/` | Registro de uso, eventos de la IA, scripts y resúmenes | Pruebas |
 | `fotos/` | Fotos y capturas, ordenadas por etapa | Documentación |
 | `docs/` | Sitio web (GitHub Pages) | Sitio |
-| `actividades_de_clase/` | Actividades de la materia que no forman parte de NIMBO (escaneo 3D y práctica con XIAO) | Otras |
+| `actividades_de_clase/` | Actividades de la materia que no forman parte de NIMBO (escaneo 3D y soldadura de la XIAO) | Otras |
 
 **Versión final.** El firmware final es la **4.6**: la 4.5 (cara de dormido nueva) con los botones reasignados (B = siguiente pantalla; C o B mantenido 1 s = silenciar), el silencio desde la página web y el aviso de sensor de CO₂ trabado. El SCD30 se alimenta a **5 V** desde el 30 de noviembre (antes 3.3 V, el mínimo de su rango). La **4.4** es la última versión con registro de uso real.
 
