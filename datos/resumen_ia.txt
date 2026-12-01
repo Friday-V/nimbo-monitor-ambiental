@@ -1,0 +1,16 @@
+Eventos: 266, del 2026-11-24 11:38:04 al 2026-11-30 00:54:28
+Respuestas de la IA: 172
+  latencia mediana 1.1 s; en 3 s o menos: 84 %
+  gemini-flash-latest (antes del 26-nov 16:10): 14 respuestas, mediana 3.1 s, en 3 s o menos 50 %
+  gemini-flash-lite-latest (desde el 26-nov 16:10): 158 respuestas, mediana 1.1 s, en 3 s o menos 87 %
+  boton          67
+  chat           49
+  encender       26
+  cambio_estado  24
+  otro           6
+Eventos error_503: 15
+Eventos error_429: 44
+Eventos sin_conexion: 35
+Botón de la IA que menciona CO2 o ventana: antes de 2026-11-29: 26 de 57; desde 2026-11-29: 2 de 10
+Racha más larga de error_503 sin ninguna respuesta: 105 min (2026-11-24 11:56:38 a 2026-11-24 13:41:39)
+Racha más larga de error_429 sin ninguna respuesta: 25 min (2026-11-30 00:28:59 a 2026-11-30 00:54:28)

@@ -1,0 +1,13 @@
+# Clave de Gemini: nunca se sube
+pc/clave_gemini.txt
+clave_gemini.txt
+# Archivos que genera el programa al usarse
+pc/nimbo_datos.csv
+pc/nimbo_ia_log.txt
+pc/resultados_prueba.txt
+__pycache__/
+.DS_Store
+
+# claves de IA (nunca se suben)
+clave.txt
+pc/clave.txt

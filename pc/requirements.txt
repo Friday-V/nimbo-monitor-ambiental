@@ -1,0 +1,2 @@
+pyserial
+certifi   # opcional: evita el error CERTIFICATE_VERIFY_FAILED en algunas Mac

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIMBO · Bitácora de desarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bosque:#1E4A2C;--hondo:#0F2A19;--marfil:#ECEADF;--tm:#4C5A50;--lima:#D4F05A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfil);color:var(--hondo);font:16.5px/1.6 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{background:var(--hondo);color:#F1EFE6;padding:14px max(5vw,18px);display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px;position:sticky;top:0;z-index:2}
+header.top a{color:var(--lima);text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:40px max(5vw,18px) 80px}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin:.2em 0 .3em}
+h2{font-size:26px;letter-spacing:-.02em;margin:2.2em 0 .6em;padding-top:.8em;border-top:2px solid var(--hondo)}
+img{max-width:100%;height:auto;display:block;border-radius:10px;margin:18px 0 4px}
+.fig{font-size:13px;color:var(--tm);margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #CFCAB8}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);font-weight:500;border-bottom:2px solid var(--hondo)}
+code{font-size:.9em;background:#E0DCCD;padding:1px 5px;border-radius:4px}
+pre{background:var(--hondo);color:#E9E9D9;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13.5px}
+pre code{background:none;padding:0}
+.aviso{background:#fff;border:1px solid #D6D2C3;border-left:4px solid var(--bosque);border-radius:10px;padding:12px 16px;font-size:14.5px}
+</style></head><body>
+<header class="top"><a href="index.html">← Volver al sitio de NIMBO</a><span><a href="descargas/NIMBO_completo.zip" download>Descargar el proyecto completo (ZIP)</a></span></header>
+<main>
+<p class="aviso">Esta es la bitácora de desarrollo de NIMBO. Los archivos que menciona (firmware, modelos, programa, guías y datos) vienen en el <a href="descargas/NIMBO_completo.zip" download>paquete completo</a>.</p>
+<h1 id="nimbo-bitacora-de-desarrollo">NIMBO: bitácora de desarrollo</h1>
+<p>Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida · Proyecto de Ingeniería 1</p>
+<p><img src="bitacora/00_portada.jpg" alt="Portada de NIMBO" width="1000" height="400" loading="lazy"></p>
+<p>NIMBO es un prototipo de monitor de calidad del aire para interiores con forma de mascota de escritorio. Mide CO₂, partículas de polvo, temperatura, humedad y vapores (TVOC), y lo muestra con una cara cuyos ojos cambian de color según qué tan limpio está el aire. Reacciona a toques, a la inclinación y a la voz. Conectado por USB, guarda los datos y los muestra en una página web con gráficas y un chat con IA.</p>
+<p><strong>Cómo leer esta bitácora.</strong> Está organizada por las preguntas que hicieron avanzar el proyecto, no por versión del firmware. Cada sección dice qué buscábamos, qué probamos, qué decidimos y qué resultó. El detalle de cada versión está en <code>firmware/historial/LEEME.md</code>; los pasos para reproducir NIMBO, en <code>guias/</code>; los datos que respaldan las cifras, en <code>datos/</code>; y el estado de cada dato (confirmado, parcial o pendiente), en la <code>ficha de referencia</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lugar de uso y pruebas</td>
+<td>Puebla, México, a unos 2140 m de altitud</td>
+</tr>
+<tr>
+<td>Firmware final</td>
+<td>4.6 (<code>firmware/final/</code>). Suma a la 4.5 (cara de dormido nueva) los botones reasignados (B = siguiente pantalla, C o B largo = silenciar), el silencio desde la página web y el aviso de sensor de CO₂ trabado</td>
+</tr>
+<tr>
+<td>Última versión probada en uso real</td>
+<td>4.4</td>
+</tr>
+<tr>
+<td>Carcasa final</td>
+<td>Modelo v4 (<code>carcasa/final/</code>), impresa en PLA+</td>
+</tr>
+<tr>
+<td>IA usada en el desarrollo</td>
+<td>Claude (Anthropic), modelo Claude Opus 5.5</td>
+</tr>
+<tr>
+<td>IA dentro del producto</td>
+<td>Gemini (Google, nivel gratuito), para el chat y los mensajes de NIMBO</td>
+</tr>
+</tbody>
+</table>
+<h2 id="estado-del-prototipo">Estado del prototipo</h2>
+<table>
+<thead>
+<tr>
+<th>Verificado en el dispositivo</th>
+<th>Sin verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lectura de los cuatro sensores y calibración contra instrumentos</td>
+<td>Aviso de la noche (22:00) y resumen del día (20:00): programados, no comprobados</td>
+</tr>
+<tr>
+<td>Cinco estados con filtro de picos de CO₂</td>
+<td>La cara de dormido de la 4.5 en el dispositivo (solo se compiló y se generó una vista a partir del código)</td>
+</tr>
+<tr>
+<td>Toques, inclinación y voz con la prueba guiada; caricia con el botón A; sueño al acostarlo</td>
+<td>El SCD30 a 5 V en uso continuo de varios días</td>
+</tr>
+<tr>
+<td>Saludo de la mañana y baile al ventilar</td>
+<td>Estabilización del ENS160, que necesita unas 24 h encendido</td>
+</tr>
+<tr>
+<td>Recuperación del SCD30: 409 de 409 lecturas en estado <code>ok</code> con la 4.4 (unos 68 min)</td>
+<td>Las últimas correcciones del programa (pausas, avisos de CO₂ e historial en la web) en uso prolongado</td>
+</tr>
+<tr>
+<td>Registro por USB, página web con gráficas y chat</td>
+<td>Si alguien que no conoce NIMBO lo entiende solo con la cara (no lo evaluamos con usuarios)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-que-queriamos-lograr">1. Qué queríamos lograr</h2>
+<p>Antes de integrar nada, comprobamos que cada componente funcionara por separado: instalamos en Arduino IDE la placa Wio Terminal y las bibliotecas de los sensores, revisamos cada lectura en el monitor serie y probamos la microSD.</p>
+<p>Después definimos el concepto: una <strong>mascota de escritorio</strong> que muestre el estado del aire con una expresión, sin obligar a leer cifras. Fijamos cuatro objetivos:</p>
+<ol>
+<li>Medir la calidad del aire con sensores reales.</li>
+<li>Comunicar el estado sin cifras.</li>
+<li>Responder a la interacción del usuario.</li>
+<li>Registrar los datos en una computadora.</li>
+</ol>
+<p>Y tres criterios para aceptar cada versión:</p>
+<ul>
+<li>umbrales basados en referencias (EPA para partículas y guías de ventilación para CO₂);</li>
+<li>comportamiento de mascota: reaccionar y tener rutinas;</li>
+<li>estabilidad: no alarmarse por picos momentáneos, como al respirar cerca.</li>
+</ul>
+<p><strong>Decisión de diseño.</strong> El color de los ojos representa el aire; las reacciones cambian la forma de los ojos y la boca. En el firmware 4.5, las reacciones (¡YA!, sorpresa, mareo) conservan el color del aire; la caricia, la risa y el saludo muestran unos segundos la cara Feliz, en lima. Más adelante sumamos una regla para la personalidad: NIMBO es un <strong>monitor ambiental, no un policía del CO₂</strong>.</p>
+<h2 id="2-hardware-sensores-y-conexiones">2. Hardware: sensores y conexiones</h2>
+<p>Usamos un Seeed Wio Terminal (microcontrolador con pantalla de 2.4", botones, joystick, acelerómetro, micrófono, zumbador y microSD) y cuatro sensores: SCD30 (CO₂ por infrarrojo), PMS5003 (partículas por láser), AHT21 (temperatura y humedad) y ENS160 (vapores, estimados). Una mini protoboard ZY-55 hace de regleta, con una columna por línea (5 V, GND, 3.3 V, SDA y SCL).</p>
+<table>
+<thead>
+<tr>
+<th>Pin del Wio Terminal</th>
+<th>Conexión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (3.3 V)</td>
+<td>AHT21 y ENS160</td>
+</tr>
+<tr>
+<td>5 V y GND</td>
+<td>PMS5003 (pines 1 y 2) y SCD30 (desde el 30 de noviembre; antes iba a 3.3 V, ver sección 8); tierra común</td>
+</tr>
+<tr>
+<td>3 (SDA) y 5 (SCL)</td>
+<td>Bus I²C a 50 kHz: SCD30 0x61, AHT21 0x38, ENS160 0x53</td>
+</tr>
+<tr>
+<td>8 (TXD) y 10 (RXD)</td>
+<td>PMS5003, pines 4 (RX) y 5 (TX)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problema.</strong> El conector del PMS5003 es de paso fino y no acepta cables Dupont. <strong>Solución:</strong> un adaptador SMD to DIP.</p>
+<p><img src="bitacora/05_adaptador_cable_pms5003.jpg" alt="Adaptador SMD to DIP del cable del PMS5003" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 1. Adaptador del cable del PMS5003.</p>
+<h2 id="3-primera-version-medir-y-mostrarlo-con-una-cara">3. Primera versión: medir y mostrarlo con una cara</h2>
+<p>Las primeras versiones del firmware (2.4 a 2.8b) armaron la base: cara de ojos paramétricos, cinco estados de ánimo, cuatro pantallas (OJOS, DATOS, HISTÓRICO y AJUSTES) y mensajes de la IA por USB. Probamos varias propuestas de ojos y elegimos una.</p>
+<p><strong>Problema.</strong> Con 800 ppm de CO₂ la cara seguía en "Feliz". Para nosotros ese nivel ya no es aire bueno. <strong>Decisión:</strong> Feliz solo por debajo de 650 ppm (2.8b).</p>
+<p>El estado lo deciden cuatro variables: CO₂, PM2.5, PM10 y el índice de calidad del aire (1 a 5) que calcula el ENS160. Gana la más desfavorable; el índice del ENS160 no puede llevar a NIMBO a Alerta. Temperatura, humedad, TVOC y PM1 solo se muestran.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Color de los ojos</th>
+<th>CO₂ (ppm)</th>
+<th>PM2.5 (µg/m³)</th>
+<th>PM10 (µg/m³)</th>
+<th>Índice ENS160</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feliz</td>
+<td>Lima</td>
+<td>&lt; 650</td>
+<td>&lt; 9</td>
+<td>&lt; 15</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tranquilo</td>
+<td>Lima</td>
+<td>650–1000</td>
+<td>9–15</td>
+<td>15–45</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Atento</td>
+<td>Marfil</td>
+<td>1000–1500</td>
+<td>15–35</td>
+<td>45–100</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Preocupado</td>
+<td>Coral</td>
+<td>1500–2000</td>
+<td>35–55</td>
+<td>100–150</td>
+<td>4 o 5</td>
+</tr>
+<tr>
+<td>Alerta</td>
+<td>Coral</td>
+<td>&gt; 2000</td>
+<td>&gt; 55</td>
+<td>&gt; 150</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Los cortes son del equipo. En PM2.5, 9, 35 y 55 µg/m³ coinciden con los cortes del índice de la EPA (2024) y 15 con la guía de 24 h de la OMS (2021); en PM10, 15 y 45 coinciden con las guías de la OMS. Esas referencias están pensadas para promedios de 24 h, y NIMBO las aplica a un promedio de 5 minutos, así que sus estados no equivalen a las categorías oficiales. Los cortes de CO₂ son nuestros: 1000 ppm se usa mucho como referencia de ventilación, pero no es un límite de salud.</p>
+<p>Cada variable usa un promedio móvil de 5 minutos. Para empeorar de estado basta cruzar un corte; para mejorar hay que bajar un margen por debajo (por ejemplo, 50 ppm de CO₂), para que la cara no parpadee entre dos estados.</p>
+<h2 id="4-la-carcasa-de-las-medidas-a-la-pieza-impresa">4. La carcasa: de las medidas a la pieza impresa</h2>
+<p><strong>Medir.</strong> Hicimos un primer modelo a partir del modelo 3D oficial del Wio Terminal (publicado por Seeed) y un boceto de la idea. Medimos cada componente con los cables puestos, porque los Dupont aumentan el espacio necesario, y redactamos el encargo de diseño: 82 × 95 × 60 mm por fuera, pared de 2.5 mm, holgura de 0.2–0.3 mm y rejillas de 1.5–2 mm.</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Medida (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wio Terminal</td>
+<td>72 × 57 × 12; 30 de fondo con cables</td>
+</tr>
+<tr>
+<td>SCD30</td>
+<td>35 × 24 × 7; 35 × 40 con cables soldados</td>
+</tr>
+<tr>
+<td>AHT21 + ENS160</td>
+<td>25 × 35 × 7</td>
+</tr>
+<tr>
+<td>PMS5003</td>
+<td>50 × 37 × 21</td>
+</tr>
+<tr>
+<td>Mini protoboard</td>
+<td>30 × 20 × 10; unos 30 de alto con cables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión de distribución.</strong> Wio Terminal arriba con la pantalla al frente; PMS5003 acostado en la base; SCD30 y AHT21/ENS160 de canto contra una pared perforada; protoboard a un costado.</p>
+<p><strong>Modelar.</strong> Con el modelo inicial, la foto de la idea, las medidas y el encargo, la IA generó un modelo paramétrico en OpenSCAD con tres piezas (FRENTE, TRASERO y BOTONES), clips para el Wio, ranuras para los sensores, rejillas, tornillos M3 y comprobaciones automáticas de que todo cabe. Revisamos cada versión y pedimos cambios.</p>
+<p><strong>Problema.</strong> Con 95 mm de alto no cabían los componentes; el modelo calculó un mínimo de unos 109 mm. <strong>Decisión:</strong> subir el alto a 110 mm y conservar el ancho y el fondo.</p>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Cambio principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>Primera distribución; posiciones de pantalla, joystick y botones provisionales</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Posiciones reales del modelo oficial; funda del joystick, empujadores para A/B/C, micrófono y zumbador en su lugar</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>Ventana que deja ver todo el panel, más holgura para el joystick y rejillas del PMS5003 ubicadas con nuestra foto</td>
+</tr>
+<tr>
+<td>v4 (final)</td>
+<td>Geometría corregida para que el STL saliera sin errores</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-cpp">// v1: medidas provisionales          // v2: medidas del modelo oficial
+pant_x = 4;    // [Medir]              pant_x = 11.6;   // [STEP]
+joy_x  = 62;   // [Medir]              joy_x  = 63.57;  // [STEP]
+</code></pre>
+<p><img src="bitacora/render_stl_v4.jpg" alt="Vista 3D de las tres piezas del modelo v4" width="1000" height="400" loading="lazy"></p>
+<p class="fig">Figura 2. Las tres piezas del modelo final (v4).</p>
+<p><strong>Imprimir.</strong> Laminamos en PrusaSlicer (Prusa MK4S del laboratorio, boquilla 0.4 mm, perfil 0.20 mm SPEED, relleno 15 %, soportes solo desde la base) en PLA+ blanco. <strong>Problema:</strong> los dos primeros intentos se despegaron de la cama. <strong>Decisión:</strong> activar la balsa (<em>raft</em>); el tercer intento salió completo. Después reimprimimos los botones en PLA+ rojo como acento de color.</p>
+<p><img src="bitacora/12_impresion_en_proceso.jpg" alt="Impresión en proceso" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 3. Impresión en la Prusa MK4S del laboratorio.</p>
+<p><strong>Armar.</strong> Fijamos el Wio Terminal con sus clips, colocamos el PMS5003 en la base y los otros sensores contra la pared perforada, acomodamos la protoboard y cerramos con tornillos. <strong>Problema detectado:</strong> ya armado, NIMBO sentía los golpes pero casi no distinguía la voz, aunque la pieza frontal tiene orificios frente al micrófono. Lo resolvimos con calibración (sección 6), sin cambiar la carcasa.</p>
+<p><img src="bitacora/02_sensores_en_la_pieza_trasera.jpg" alt="PMS5003, SCD30 y placa AHT21/ENS160 en su lugar" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 4. Sensores en su lugar.</p>
+<p><img src="bitacora/19_primer_armado.jpg" alt="Primer encendido" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 5. Primer encendido ya armado.</p>
+<h2 id="5-calibracion-contra-instrumentos">5. Calibración contra instrumentos</h2>
+<p>Durante una semana comparamos a NIMBO armado con instrumentos en el salón, en casa y en exterior. Con cada diferencia le dimos a la IA el valor medido y el de referencia para aplicar la corrección.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Comparamos con</th>
+<th>Encontramos</th>
+<th>Ajuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura</td>
+<td>Termómetro</td>
+<td>31.3 °C contra 21.7 °C reales, por el calor dentro de la carcasa</td>
+<td>−9.6 °C</td>
+</tr>
+<tr>
+<td>Humedad</td>
+<td>Higrómetro</td>
+<td>Unos 15 puntos de más</td>
+<td>−15 %</td>
+</tr>
+<tr>
+<td>CO₂</td>
+<td>Aire exterior</td>
+<td>Unas 470 ppm, el valor esperado</td>
+<td>Compensación de altitud a 2140 m</td>
+</tr>
+<tr>
+<td>PM2.5</td>
+<td>Humo de cerillo</td>
+<td>Subió de 0 a 250 µg/m³ y regresó a 0</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado.</strong> Con las compensaciones, la temperatura y la humedad coincidieron con nuestros instrumentos en los distintos entornos. El humo de cerillo comprueba que el sensor de partículas responde, no su exactitud, y nuestros instrumentos no estaban certificados: es una calibración práctica, no de laboratorio.</p>
+<h2 id="6-hacerlo-una-mascota-interaccion">6. Hacerlo una mascota: interacción</h2>
+<p>Las primeras versiones interactivas no funcionaban como esperábamos; se lo planteamos así a la IA: "no es suficientemente interactivo para ser desk pet". En las versiones 2.9 a 3.4 se reescribió la interacción (inclinación, toques, voz, caricia con el botón A, sueño y saludo) y la probamos siempre en el dispositivo armado.</p>
+<p><strong>La voz.</strong> Para el micrófono no bastaba con decir "no me oye"; necesitábamos números. Desde la 3.1, la pantalla de AJUSTES tiene una <strong>prueba guiada</strong> que pide silencio, voz y una palmada, y mide también toques e inclinación. La corrimos en el salón y en casa, y con esos valores la detección de voz pasó a ser relativa al ruido del lugar: voz = 1.6 veces el ruido de fondo.</p>
+<table>
+<thead>
+<tr>
+<th>Medición (nivel del micrófono, sin unidades)</th>
+<th>Antes del ajuste</th>
+<th>Después del ajuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silencio</td>
+<td>802</td>
+<td>421</td>
+</tr>
+<tr>
+<td>Voz</td>
+<td>1816 (no se distinguía)</td>
+<td>1214 (correcta)</td>
+</tr>
+<tr>
+<td>Palmada</td>
+<td>2982</td>
+<td>2138</td>
+</tr>
+</tbody>
+</table>
+<p><img src="bitacora/20_prueba_guiada_salon.jpg" alt="Prueba guiada en el salón" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 6. Prueba guiada en el salón, antes del ajuste: "Voz no te oye".</p>
+<p><img src="bitacora/21_prueba_guiada_ajustada.jpg" alt="Prueba guiada después del ajuste" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 7. Después del ajuste: todo correcto.</p>
+<p><strong>Los toques.</strong> No se detectaban siempre, y con muchos toques NIMBO "solo se mareaba". Separamos la sacudida de los toques (3.3) y pasamos a la detección de toques por hardware del acelerómetro (3.4); el monitor serie confirmó 19 toques contados. Luego ajustamos cuántos toques hacen falta para enojarse: con 6 no se notaba; con 8 costaba demasiado; quedó una escala de <strong>1 toque = atención, 2–3 = risa, 4 o más = enojo ("¡YA!")</strong> (4.2). También dejamos de contar los botones como toques, porque NIMBO se enojaba al acariciarlo (4.1).</p>
+<table>
+<thead>
+<tr>
+<th>Acción</th>
+<th>Respuesta de NIMBO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 toque</td>
+<td>Pone atención: "¿sí?"</td>
+</tr>
+<tr>
+<td>2 o 3 toques</td>
+<td>Se ríe</td>
+</tr>
+<tr>
+<td>4 o más toques</td>
+<td>Se enoja: "¡YA!"</td>
+</tr>
+<tr>
+<td>Botón A</td>
+<td>Caricia</td>
+</tr>
+<tr>
+<td>Inclinarlo</td>
+<td>Los ojos se van al lado que queda abajo</td>
+</tr>
+<tr>
+<td>Acostarlo</td>
+<td>Se duerme; despierta al levantarlo</td>
+</tr>
+<tr>
+<td>Hablarle</td>
+<td>La boca sigue el volumen (solo mide volumen, no graba)</td>
+</tr>
+<tr>
+<td>8 min sin interacción</td>
+<td>Se aburre; a los 20 min se duerme</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-que-se-le-entienda-estabilidad-y-expresividad">7. Que se le entienda: estabilidad y expresividad</h2>
+<p><strong>Falsas alarmas.</strong> NIMBO marcaba "CO₂ muy alto" con 465 ppm después de respirarle cerca. Desde la 3.5 el estado usa el menor de dos valores, así que un pico breve no lo cambia pero un cuarto que se va cargando sí:</p>
+<pre><code class="language-cpp">co2Efectivo = min(mediana_ultimos_30s, promedio_5min);
+</code></pre>
+<p><strong>Una boca que escucha.</strong> NIMBO detectaba la voz pero no se notaba. Propusimos que las barras de volumen fueran su boca: desde la 3.7 es una boca de 5 barras que sigue la voz y se inclina con la cara.</p>
+<p><strong>Reacciones que se vean.</strong> El color de enojo y la risa duraban muy poco o se movían muy rápido; los hicimos más lentos (3.8 y 4.1). Pedimos que se durmiera al acostarlo y mostrara "zzz" al aburrirse, y gráficas menos planas en su pantalla (3.9).</p>
+<p><strong>Rutinas.</strong> De una lista de propuestas elegimos cuatro (4.0): saludo de la mañana, aviso de noche, baile al ventilar y resumen del día. Comprobamos en el dispositivo el saludo y el baile; el aviso de noche y el resumen no.</p>
+<p><strong>La cara de dormido.</strong> La de dos rayitas no nos gustaba. Elegimos entre 7 propuestas y combinamos dos: párpados pesados, cabeceo a los dos lados, boca que ronca de 3 barras y zetas de cuadritos. Es el único cambio de la 4.5 y falta verlo en el dispositivo.</p>
+<p><img src="bitacora/caras_39.jpg" alt="Expresiones de NIMBO" width="990" height="1110" loading="lazy"></p>
+<p class="fig">Figura 8. Expresiones de NIMBO.</p>
+<p><img src="bitacora/boca_preview.jpg" alt="Boca de barras" width="1000" height="515" loading="lazy"></p>
+<p class="fig">Figura 9. La boca de barras: escuchando, inclinado, pensando y hablando.</p>
+<p><img src="bitacora/historico_39.jpg" alt="Pantalla HISTÓRICO" width="660" height="700" loading="lazy"></p>
+<p class="fig">Figura 10. Pantalla HISTÓRICO.</p>
+<p><img src="bitacora/cara_dormido_45.jpg" alt="Cara de dormido de la 4.5" width="1000" height="1072" loading="lazy"></p>
+<p class="fig">Figura 11. Cara de dormido de la 4.5 (vista generada a partir del código).</p>
+<p><img src="bitacora/22_nimbo_feliz.jpg" alt="NIMBO feliz" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 12. NIMBO feliz.</p>
+<p><img src="bitacora/23_nimbo_enojado.jpg" alt="NIMBO enojado" width="1000" height="1333" loading="lazy"></p>
+<p class="fig">Figura 13. Enojado después de 4 toques.</p>
+<h2 id="8-el-sensor-de-co2-que-dejaba-de-medir">8. El sensor de CO₂ que dejaba de medir</h2>
+<p><strong>Problema.</strong> A veces el SCD30 dejaba de mandar datos, siempre mientras usábamos la IA. Con la IA apagada no falló, ni moviéndolo.</p>
+<p><strong>Evidencia.</strong> El registro de la computadora (<code>datos/nimbo_datos.csv</code>) muestra 5 caídas, el 24 y el 27 de noviembre; la más larga duró 10 minutos, y la 4.2 no la recuperaba sola.</p>
+<p><strong>Decisión (4.4).</strong> El firmware diagnostica la falla, reinicia el sensor por software (comando 0xD304) y vuelve a intentar a los 3 s, sin volver a calentarlo. La 4.4 también manda el historial de la microSD a la página web.</p>
+<p><strong>Resultado.</strong> Desde que usamos la 4.4, el 29 y 30 de noviembre: <strong>409 de 409 lecturas con el SCD30 en estado <code>ok</code></strong> (una cada 10 s, unos 68 minutos en dos sesiones). Esas 409 lecturas son parte del registro acumulado, no un ensayo aparte. Fue una prueba corta.</p>
+<p><strong>Problema (30 de noviembre).</strong> Con la 4.4 encendida toda la noche, el SCD30 se trabó de las 01:39 a cerca de las 08:00 y otra vez a las 11:34: seguía respondiendo por I²C, pero el CO₂ se quedó congelado en 2005 ppm. El reinicio por software no lo recuperó (858 intentos), y esta vez no coincidió con respuestas de la IA ni con sonidos. Solo volvía a medir al quitarle la corriente.</p>
+<p><strong>Evidencia.</strong> Según la hoja de datos de Sensirion, el SCD30 se alimenta con 3.3 a 5.5 V y tiene picos de consumo al medir; lo teníamos a 3.3 V, justo en el mínimo.</p>
+<p><strong>Decisión.</strong> Dos cambios:
+- <strong>Hardware:</strong> pasamos la alimentación del SCD30 de 3.3 V a 5 V. Sus líneas I²C siguen a 3 V, así que el bus del Wio no cambia.
+- <strong>Firmware 4.6:</strong> si el sensor se traba varias veces seguidas, NIMBO deja de reiniciarlo cada pocos segundos y pide en la pantalla y en la página web desconectarlo y volverlo a conectar.</p>
+<p><strong>Resultado.</strong> Con el SCD30 a 5 V dejaron de aparecer las fallas de comunicación que veíamos en las pruebas. Lo observamos en las pruebas posteriores al cambio; no lo tomamos como prueba definitiva de la causa.</p>
+<h2 id="9-la-computadora-y-la-ia">9. La computadora y la IA</h2>
+<p>Le pedimos a la IA un programa en Python (<code>pc/nimbo_ia.py</code>) que:</p>
+<ol>
+<li>lee por USB las lecturas de NIMBO cada 10 s y las guarda en un CSV;</li>
+<li>muestra en <code>http://localhost:8000</code> la cara, los datos, gráficas de CO₂ y PM2.5 (1, 6 y 24 h, incluido el historial de la microSD) y un chat;</li>
+<li>envía las lecturas a Gemini, que responde como NIMBO en la web y en la pantalla del dispositivo;</li>
+<li>le manda la hora a NIMBO y sugiere una pausa tras 50 minutos de uso continuo de la computadora.</li>
+</ol>
+<p><strong>La personalidad de la IA fue la dificultad más larga.</strong> Primero repetía lo mismo; luego respondía demasiado corto; luego hablaba casi solo del CO₂: cada clic del botón decía algo como "CO₂ en 1581 ppm, abre una ventana". En el registro, <strong>26 de 57</strong> respuestas del botón antes del 29 de noviembre hablaban del CO₂ o de ventilar. A veces contradecía los datos (llamó "sauna" a un cuarto con 19 °C).</p>
+<ul>
+<li><strong>Decisiones del equipo.</strong> Comparamos cuatro estilos para el botón (ocurrente, tierno, sarcástico y dramático) y elegimos <strong>tierno</strong>; chat natural y cálido; explicaciones de 4–5 frases cuando se pregunta cómo funciona algo; y que hable también de temperatura, humedad, polvo y olores.</li>
+<li><strong>Cambios en el programa.</strong> El programa, no la IA, elige el tema y el enfoque de cada clic (6 temas × 5 enfoques, sin repetir) y le pasa solo los datos de ese tema con un diagnóstico calculado; además revisa cada respuesta (largo, datos sin lectura, contradicciones) y pide otra hasta 2 veces.</li>
+<li><strong>Cómo lo medimos.</strong> Después de cada cambio corrimos un script de prueba con Gemini real. La versión corta (un saludo, 8 clics y 7 preguntas al chat: 16 respuestas) no se conservó; con ella, las respuestas con error bajaron <strong>de 3 a entre 0 y 1 de 16</strong>. La versión larga es el <code>pc/probar_nimbo_ia.py</code> actual: 58 respuestas en 10 situaciones; en ella, 3 no llegaron porque el servicio estaba saturado. Los reportes no se conservaron. En el uso registrado, el botón pasó a hablar del CO₂ en <strong>2 de 10</strong> respuestas (muestra pequeña).</li>
+</ul>
+<p>Ejemplos reales del 30 de noviembre: <em>"Se siente mucha humedad. Mejor no secar ropa adentro."</em> y <em>"Me da sueñito por el CO₂. ¿Abrimos la ventana un rato?"</em>.</p>
+<p>Otros problemas del programa, encontrados al usarlo:</p>
+<table>
+<thead>
+<tr>
+<th>Lo que observamos</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mientras la IA respondía, se congelaba la lectura del USB</td>
+<td>La IA corre en un hilo aparte</td>
+</tr>
+<tr>
+<td>No había respuesta con el Monitor Serie de Arduino abierto</td>
+<td>Aviso de puerto ocupado; el programa no deja que otro programa use el mismo cable</td>
+</tr>
+<tr>
+<td>La segunda versión de las gráficas web "se veía muy hecha por IA"</td>
+<td>Regresamos al diseño original; ahora dibuja igual que la pantalla HISTÓRICO</td>
+</tr>
+<tr>
+<td>Con el CO₂ cerca de un umbral, 7 avisos en 12 minutos</td>
+<td>Un cambio se avisa solo si dura 2 minutos, máximo uno cada 10</td>
+</tr>
+<tr>
+<td>Sin internet, el error se repetía cada 30 s</td>
+<td>Un solo aviso y reintento automático</td>
+</tr>
+<tr>
+<td>La página no mostraba el historial guardado en NIMBO</td>
+<td>Al conectarse pide el historial de la microSD y lo agrega a las gráficas</td>
+</tr>
+</tbody>
+</table>
+<p><img src="bitacora/panel_v3.jpg" alt="Página web de NIMBO" width="1000" height="739" loading="lazy"></p>
+<p class="fig">Figura 14. Página web local de NIMBO.</p>
+<p><img src="bitacora/grafica_web_6h.jpg" alt="Gráfica web de 6 h" width="765" height="450" loading="lazy"></p>
+<p class="fig">Figura 15. Gráfica de 6 h en la página web, con el mismo dibujo que la pantalla HISTÓRICO.</p>
+<h2 id="10-resultados">10. Resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Evidencia</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medir con sensores reales</td>
+<td>CO₂, partículas, temperatura, humedad y vapores; los cuatro primeros, comparados con instrumentos y corregidos. En 1963 lecturas por USB (unas 5.5 h, 24 a 30 de noviembre), lecturas con el sensor en estado <code>ok</code>: AHT21 100 %, PMS5003 99.3 %, SCD30 95.8 %</td>
+<td>Cumplido como prototipo; vapores solo como referencia (ENS160: 46.3 % <code>ok</code>, porque repite su arranque de ~1 h en cada encendido)</td>
+</tr>
+<tr>
+<td>Comunicar sin cifras</td>
+<td>Cinco estados con tres colores, umbrales del equipo apoyados en referencias, filtro de picos e histéresis</td>
+<td>Implementado; falta evaluar con usuarios que se entienda sin explicación</td>
+</tr>
+<tr>
+<td>Responder a la interacción</td>
+<td>Toques, inclinación y voz comprobados con la prueba guiada; botón A y posición probados en el dispositivo; saludo y baile verificados</td>
+<td>Cumplido; aviso de noche y resumen del día sin verificar</td>
+</tr>
+<tr>
+<td>Registrar en una computadora</td>
+<td>Registro por USB, página web con gráficas de 1, 6 y 24 h y chat; historial propio en la microSD. Respuesta de la IA: mediana 1.1 s en 172 respuestas exitosas (1.1 s y 87 % en 3 s o menos con el modelo final)</td>
+<td>Cumplido; depende de la computadora y falta uso prolongado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lo que aprendimos.</strong></p>
+<ul>
+<li>Probar cada versión en el dispositivo armado fue clave: los toques perdidos, la voz atenuada y la falsa alarma de CO₂ solo aparecieron en uso real.</li>
+<li>Reportar con datos funcionó mejor que describir el problema: los valores de la prueba guiada y de los instrumentos llevaron a correcciones precisas.</li>
+<li>La IA aceleró la programación y el modelado; las decisiones de comportamiento, estética y calibración fueron nuestras.</li>
+</ul>
+<h2 id="11-como-dirigimos-el-proyecto-y-el-uso-de-ia">11. Cómo dirigimos el proyecto y el uso de IA</h2>
+<p>No teníamos experiencia programando microcontroladores ni con modelado paramétrico. Usamos la IA (Claude) para escribir el código y el modelo, y nos encargamos de dirigirla: qué debía hacer cada versión, cómo probarla y si se aceptaba.</p>
+<p><strong>Nuestro ciclo de trabajo.</strong></p>
+<ol>
+<li><strong>Pedir algo medible</strong>, por ejemplo "Feliz solo por debajo de 650 ppm" o "4 toques = enojo".</li>
+<li><strong>Probar en uso real:</strong> cargar cada versión y usarla en el salón con gente, en casa y en exterior; para el chat, con Gemini real.</li>
+<li><strong>Reunir evidencia:</strong> fotos de la pantalla, lecturas del monitor serie, valores de la prueba guiada, mediciones con instrumentos, el CSV y el registro, y los reportes de prueba de la IA.</li>
+<li><strong>Decidir:</strong> aceptar, ajustar o rechazar, y volver a probar.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Lo que reportamos</th>
+<th>Evidencia que dimos</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura demasiado alta</td>
+<td>Termómetro: 21.7 °C reales contra 31.3 °C de NIMBO</td>
+<td>Compensación de −9.6 °C</td>
+</tr>
+<tr>
+<td>No detectaba la voz</td>
+<td>Prueba guiada en el salón: silencio 802, voz 1816</td>
+<td>Umbrales relativos al ruido de fondo</td>
+</tr>
+<tr>
+<td>"CO₂ muy alto" con aire limpio</td>
+<td>Foto de la pantalla con 465 ppm</td>
+<td>Filtro de picos</td>
+</tr>
+<tr>
+<td>Se enojaba al acariciarlo</td>
+<td>Prueba repetida con el botón A</td>
+<td>Los botones dejaron de contar como toques</td>
+</tr>
+<tr>
+<td>El SCD30 dejaba de medir</td>
+<td>Registro con las caídas y prueba con la IA apagada</td>
+<td>Diagnóstico y reinicio automático (4.4); alimentación a 5 V y aviso de sensor trabado (4.6)</td>
+</tr>
+<tr>
+<td>El chat repetía lo mismo</td>
+<td>Ejemplos de respuestas y reportes de prueba</td>
+<td>Instrucciones nuevas y revisión automática</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ideas y decisiones del equipo:</strong> el corte de 650 ppm para Feliz; la boca de barras; la escala de toques; que duerma al acostarlo y muestre "zzz" al aburrirse; la risa más lenta y el color más duradero; las cuatro rutinas; regresar las gráficas al diseño original; el estilo tierno de la IA; "monitor ambiental, no policía del CO₂"; la cara de dormido de la 4.5; la balsa para imprimir y los botones rojos.</p>
+<p><strong>Propuestas que rechazamos o cambiamos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Propuesta</th>
+<th>Decisión</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feliz por debajo de 800 ppm</td>
+<td>Cambiada a 650 ppm</td>
+<td>800 ppm no es aire bueno</td>
+</tr>
+<tr>
+<td>Enojo con 6 y luego 8 toques</td>
+<td>Cambiada a 4 toques</td>
+<td>Primero no se notaba; después costaba demasiado</td>
+</tr>
+<tr>
+<td>Risa rápida y color de transición breve</td>
+<td>Modificadas</td>
+<td>No se veían bien en el dispositivo</td>
+</tr>
+<tr>
+<td>Segunda versión de las gráficas web</td>
+<td>Rechazada</td>
+<td>"Se veía muy hecha por IA"</td>
+</tr>
+<tr>
+<td>Instrucciones del chat</td>
+<td>Modificadas varias veces</td>
+<td>Respuestas repetitivas, luego muy cortas, luego centradas en el CO₂</td>
+</tr>
+<tr>
+<td>"Consejo dramático"</td>
+<td>Descartado</td>
+<td>Repetitivo</td>
+</tr>
+<tr>
+<td>Frases preparadas con un modelo más grande</td>
+<td>Descartadas</td>
+<td>Tardaban más de 15 s</td>
+</tr>
+<tr>
+<td>Quitar el tema del aire del botón</td>
+<td>Descartado</td>
+<td>Se alejaba de la función de NIMBO</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quién hizo qué.</strong></p>
+<table>
+<thead>
+<tr>
+<th>La IA (Claude)</th>
+<th>El equipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escribió el firmware y el programa de la computadora</td>
+<td>Definimos el concepto, los objetivos, los requerimientos y los criterios de aceptación</td>
+</tr>
+<tr>
+<td>Generó el modelo paramétrico de la carcasa a partir de nuestro modelo, medidas y foto</td>
+<td>Hicimos el modelo inicial y medimos los componentes</td>
+</tr>
+<tr>
+<td>Programó la prueba guiada y el script de prueba de la IA</td>
+<td>Diseñamos y realizamos las pruebas de calibración con termómetro, higrómetro, lectura en exterior y humo</td>
+</tr>
+<tr>
+<td>Propuso soluciones a los problemas que reportamos y analizó los registros que le mandamos</td>
+<td>Probamos cada versión en el dispositivo y con Gemini real, y dimos retroalimentación con evidencia</td>
+</tr>
+<tr>
+<td>Apoyó la redacción de la documentación</td>
+<td>Cableamos, laminamos, imprimimos y armamos; revisamos la documentación y tomamos las decisiones finales</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-limitaciones-y-pendientes">12. Limitaciones y pendientes</h2>
+<table>
+<thead>
+<tr>
+<th>Limitación</th>
+<th>Por qué</th>
+<th>Qué hicimos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La IA es gratuita</td>
+<td>No hay presupuesto para una API de pago. Usamos <code>gemini-flash-lite-latest</code>; <code>gemini-flash-latest</code> respondía mejor pero tardaba más de 15 s</td>
+<td>Modelo rápido como principal y el otro de respaldo</td>
+</tr>
+<tr>
+<td>A veces el servicio no responde</td>
+<td>En el nivel gratuito Google responde 503 (saturado) o 429 (límite de solicitudes). En una prueba de 58 mensajes, 3 fallaron por 503; en el registro, la noche del 29 al 30 de noviembre hubo 25 min seguidos de 429</td>
+<td>El programa reintenta solo y avisa en el chat</td>
+</tr>
+<tr>
+<td>Las respuestas varían</td>
+<td>La IA no contesta igual dos veces y a veces se equivoca</td>
+<td>La revisión automática reduce los errores, no los elimina</td>
+</tr>
+<tr>
+<td>Necesita computadora e internet</td>
+<td>NIMBO no usa su Wi-Fi: el Wio tiene 192 KB de RAM, la cara usa unos 100 KB y al encender quedan unos 73 KB; la conexión segura con la IA pide más memoria, la clave quedaría en el dispositivo y cada consulta congelaría la animación</td>
+<td>Sin computadora, NIMBO sigue midiendo, guarda su historial y muestra su cara y gráficas</td>
+</tr>
+<tr>
+<td>Historial de la página web</td>
+<td>Solo guarda lo que recibe mientras el programa está abierto</td>
+<td>Al conectarse pide a NIMBO el historial de la microSD</td>
+</tr>
+<tr>
+<td>No es un instrumento certificado</td>
+<td>Sensores de bajo costo, calibración práctica y cortes del equipo; no mide otros contaminantes como monóxido de carbono u ozono</td>
+<td>Una cara feliz indica que CO₂, partículas y el índice del ENS160 están bajo nuestros cortes, no que el aire sea sano. NIMBO no es un dispositivo médico</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pendientes.</strong> Una prueba larga de varios días con la 4.6 (para confirmar el SCD30 a 5 V, estabilizar el ENS160 y ver la cara de dormido), verificar el aviso de la noche y el resumen del día, y evaluar con usuarios si la cara comunica mejor que un número.</p>
+<h2 id="anexo-archivos-del-proyecto">Anexo: archivos del proyecto</h2>
+<table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>firmware/final/</code></td>
+<td>Firmware 4.6 del Wio Terminal</td>
+</tr>
+<tr>
+<td><code>firmware/historial/</code></td>
+<td>Versiones 2.9 a 4.5 y qué cambió en cada una</td>
+</tr>
+<tr>
+<td><code>carcasa/final/</code></td>
+<td><code>FRENTE.stl</code>, <code>TRASERO.stl</code>, <code>BOTONES.stl</code> y el modelo editable <code>nimbo_carcasa_v4.scad</code></td>
+</tr>
+<tr>
+<td><code>carcasa/historial/</code></td>
+<td>Modelos v1 a v3</td>
+</tr>
+<tr>
+<td><code>pc/</code></td>
+<td>Programa de la computadora, prueba de la IA, arranque para Mac y dependencias</td>
+</tr>
+<tr>
+<td><code>datos/</code></td>
+<td>Registro de uso, eventos de la IA y los scripts que calculan las cifras de esta bitácora</td>
+</tr>
+<tr>
+<td><code>guias/</code></td>
+<td>Conexiones, firmware, carcasa y programa, paso a paso</td>
+</tr>
+<tr>
+<td><code>fotos/</code></td>
+<td>Fotos y capturas, ordenadas por etapa</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>Sitio web del proyecto</td>
+</tr>
+</tbody>
+</table>
+</main>
+<script>
+/* descargas: en GitHub Pages los ZIP viven en descargas/ y el enlace normal basta.
+   Dentro de Claude, descargas.json dice dónde están y la descarga pasa por claude.use("downloads"). */
+(async () => {
+  let mapa = null;
+  try { const r = await fetch("descargas.json"); if (r.ok) mapa = await r.json(); } catch (e) {}
+  if (!mapa || !window.claude || !window.claude.use) return;
+  const dl = await window.claude.use("downloads");
+  document.querySelectorAll('a[href^="descargas/"]').forEach(a => {
+    const nombre = a.getAttribute("href").split("/").pop(), url = mapa[nombre];
+    if (!url) return;
+    a.removeAttribute("download");
+    a.addEventListener("click", async ev => {
+      ev.preventDefault();
+      if (!dl) { location.href = url; return; }
+      try { const blob = await (await fetch(url)).blob(); await dl.save({filename: nombre, data: blob}); }
+      catch (e) { if (e && e.code !== "declined") { const m = a.querySelector(".m"); if (m) m.textContent = "No se pudo descargar aquí: abre el sitio en el navegador"; } }
+    });
+  });
+})();
+
+</script></body></html>

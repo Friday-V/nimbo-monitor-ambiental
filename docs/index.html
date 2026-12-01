@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIMBO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: exposición de un producto de ingeniería; segura, clara, cálida como la mascota.
+   IDEA: la página se comporta como NIMBO mismo: bandas de PLA blanco (la carcasa) y bandas negras (su pantalla).
+   PICTURE: el prototipo real, y una pantalla viva donde se prueban sus caras y reacciones.
+   COLOUR y TYPE: negro de pantalla, PLA blanco, lima / marfil / coral solo como estados del aire, rojo de botón como acento; Space Grotesk + Inter.
+   LAYOUT: una sección por pantalla para exponer, con flechas; se apila en una columna en el teléfono. */
+:root{color-scheme:light;--neg:#0B0F0D;--pan:#121A16;--borde:#24503F;--pla:#F4F2EA;--blanco:#FFFFFF;--marfil:#E9E9D9;--lima:#D4F05A;--turq:#8ECBC0;--coral:#F26B45;--rojo:#E8452C;--tenue:#8FA79B;--tinta:#16201B;--gris:#5A665F;--linea:#DEDACB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--neg);color:var(--marfil);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+figure{margin:0}a{color:inherit}p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(32px,4.2vw,52px);max-width:22ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px);position:relative}
+@media(min-width:960px){.band{min-height:100svh;display:grid;align-content:center}}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.osc{background:var(--neg);color:var(--marfil)}
+.cla{background:var(--pla);color:var(--tinta)}
+.eti{font-size:15px;font-weight:600;color:var(--lima);margin-bottom:14px}
+.cla .eti{color:var(--rojo)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:60ch;margin-top:18px;color:#B9C7BF}
+.cla .lead{color:#3B4740}
+.peq{font-size:14px;color:var(--tenue)}.cla .peq{color:var(--gris)}
+.cap{font-size:13.5px;color:var(--tenue);margin-top:10px;line-height:1.4}.cla .cap{color:var(--gris)}
+a.ref{font-size:13px;color:var(--gris);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.osc a.ref{color:var(--tenue)}
+.foto{border-radius:18px;overflow:hidden;background:#111}
+.foto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.g2{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.g2{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}
+.num{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
+.pant{width:100%;height:auto;display:block}
+
+/* navegación para exponer */
+nav.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:5}
+@media(min-width:960px){nav.dots{display:flex}}
+nav.dots a{width:9px;height:9px;border-radius:50%;background:#8FA79B;opacity:.5;position:relative}
+nav.dots a::before{content:"";position:absolute;inset:-6px -8px}
+nav.dots a.on{background:var(--rojo);opacity:1}
+nav.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:var(--neg);color:var(--marfil);padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
+.pasar{position:fixed;right:10px;bottom:14px;display:none;flex-direction:column;gap:6px;z-index:5}
+@media(min-width:960px){.pasar{display:flex}}
+.pasar button{width:36px;height:36px;border-radius:50%;border:1px solid #8FA79B;background:rgba(11,15,13,.6);color:var(--marfil);font:inherit;font-size:16px;cursor:pointer}
+.pasar button:hover,.pasar button:focus-visible{border-color:var(--rojo);color:#fff;background:var(--rojo)}
+
+/* portada */
+#inicio{background:radial-gradient(90% 80% at 78% 45%,#18261F 0%,var(--neg) 62%)}
+.hero{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero h1{font-size:clamp(84px,14vw,196px);letter-spacing:-.06em;line-height:.82;color:var(--pla)}
+.ojitos{display:flex;gap:18px;align-items:flex-end;margin-bottom:22px}
+.ojitos i{width:46px;height:58px;border-radius:50%;background:var(--lima);animation:parpadeo 5.5s infinite}
+.ojitos b{display:flex;gap:4px;margin-left:6px;align-items:flex-end;height:20px}
+.ojitos b s{width:6px;background:var(--turq);border-radius:1px;animation:hablar 1.4s infinite ease-in-out}
+.ojitos b s:nth-child(2){animation-delay:.15s}.ojitos b s:nth-child(3){animation-delay:.3s}.ojitos b s:nth-child(4){animation-delay:.45s}.ojitos b s:nth-child(5){animation-delay:.6s}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hablar{0%,100%{height:6px}50%{height:18px}}
+.hero .lead{color:var(--pla);font-size:clamp(20px,2.1vw,27px);max-width:26ch;line-height:1.3;margin-top:26px}
+.equipo{margin-top:30px;font-size:14.5px;color:var(--tenue);line-height:1.7}
+.equipo b{color:var(--marfil);font-weight:500}
+.hfoto{position:relative;max-width:480px;justify-self:center;width:100%}
+.hfoto .foto{aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:1px solid #233029}
+.hfoto .foto img{object-position:50% 45%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:99px;border:1.5px solid}
+.pista{margin-top:26px;font-size:13px;color:var(--tenue)}
+.pista kbd{font:inherit;border:1px solid var(--tenue);border-radius:5px;padding:0 6px}
+
+/* problema */
+.escala{margin-top:40px}
+.barra{position:relative;height:26px;border-radius:99px;display:flex;overflow:hidden}
+.barra i{display:block;height:100%}
+.marcas{position:relative;height:150px;margin-top:4px}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;width:150px;font-size:13.5px;line-height:1.3;color:#3B4740}
+.mk::before{content:"";width:2px;height:16px;background:var(--tinta);margin-bottom:6px}
+.mk b{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--tinta)}
+.mk.alto{top:48px}.mk.alto::before{height:62px}
+.ejes{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gris);margin-top:-2px}
+@media(max-width:760px){.marcas{height:auto;display:grid;gap:10px;margin-top:16px}.mk,.mk.alto{position:static;transform:none;width:auto;justify-items:start;text-align:left;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.mk::before{display:none}}
+.estudio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:center}
+@media(max-width:860px){.estudio{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:var(--blanco);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;border:1px solid var(--linea)}
+.col .num{font-size:clamp(30px,3.4vw,44px)}
+.col small{font-size:13px;color:var(--gris);margin-top:-4px}
+.cuadros{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.q{aspect-ratio:1;border-radius:3px;background:#E6E2D4}.q.r{background:#C7D5CB}.q.b{background:var(--coral)}
+.col p{font-size:14px;line-height:1.35}
+.otros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+@media(max-width:760px){.otros{grid-template-columns:minmax(0,1fr)}}
+.otros li{border-top:2px solid var(--tinta);padding-top:12px}
+.otros b{display:block;font-size:17px;margin-bottom:4px}
+.otros p{font-size:15px;line-height:1.45;color:#3B4740}
+
+/* propuesta */
+.razones{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--linea)}
+.razones li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--linea);align-items:start}
+.razones svg{width:44px;height:44px}
+.razones b{display:block;font-size:18px;margin-bottom:2px}
+.razones span{font-size:15.5px;color:#3B4740;line-height:1.45}
+.dosfotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dosfotos .foto{aspect-ratio:3/4}
+.ilusf{background:#EDEAE0;display:grid;place-items:center}.ilus{width:82%;height:auto}
+.objetivos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.objetivos li{background:var(--neg);color:var(--marfil);border-radius:14px;padding:16px;font-size:15px;line-height:1.35}
+.objetivos li b{display:block;color:var(--lima);font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+@media(max-width:860px){.objetivos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* pantalla viva (estados y reacciones) */
+.consola{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:center}
+@media(max-width:900px){.consola{grid-template-columns:minmax(0,1fr)}}
+.marco{background:var(--pla);border-radius:22px;padding:clamp(14px,2.4vw,26px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.marco svg{border-radius:12px;background:#05070A}
+.cla .marco{background:var(--blanco);border:1px solid var(--linea);box-shadow:0 24px 50px -30px rgba(22,32,27,.45)}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.botones button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:99px;cursor:pointer;border:1.5px solid #33463C;background:transparent;color:var(--marfil);display:inline-flex;align-items:center;gap:8px}
+.botones button i{width:10px;height:10px;border-radius:50%}
+.botones button[aria-pressed=true]{background:var(--marfil);color:var(--neg);border-color:var(--marfil)}
+.botones button:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+.cla .botones button{border-color:#C9C4B2;color:var(--tinta)}
+.cla .botones button[aria-pressed=true]{background:var(--tinta);color:var(--pla);border-color:var(--tinta)}
+.estado h3{font-size:clamp(30px,3.4vw,44px);margin-top:22px}
+.estado .que{font-size:17px;color:#B9C7BF;margin-top:6px;min-height:2.6em}
+.umbrales{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.umbrales div{background:var(--pan);border:1px solid var(--borde);border-radius:12px;padding:12px 14px}
+.umbrales small{display:block;font-size:12.5px;color:var(--tenue)}
+.umbrales b{font-family:"Space Grotesk",sans-serif;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reglas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:860px){.reglas{grid-template-columns:minmax(0,1fr)}}
+.reglas li{border-top:1px solid var(--borde);padding-top:14px;font-size:15px;color:#B9C7BF;line-height:1.45}
+.reglas b{display:block;color:var(--marfil);font-size:16.5px;margin-bottom:4px}
+.capas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+@media(max-width:860px){.capas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.capa{display:grid;gap:8px;align-content:start}
+.capa .foto{aspect-ratio:4/3;background:#000;border:1px solid #1F2A24}
+.capa .foto img{object-fit:contain}
+.capa b{font-size:16px}.capa span{font-size:14px;color:var(--tenue);line-height:1.4}
+
+/* reacciones */
+.gestos{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.gestos button{font:inherit;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 16px;min-height:44px;border-radius:14px;border:1px solid var(--linea);background:var(--blanco);color:var(--tinta);cursor:pointer;transition:border-color .15s,transform .15s}
+.gestos button b{font-size:16px}
+.gestos button span{font-size:14px;color:var(--gris);grid-column:1}
+.gestos button em{grid-column:2;grid-row:1/span 2;font-style:normal;font-size:13px;color:var(--gris)}
+.gestos button:hover{border-color:#B5B09D}
+.gestos button[aria-pressed=true]{border-color:var(--tinta);box-shadow:inset 4px 0 0 var(--rojo)}
+.gestos button:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+.dicho{margin-top:14px;font-size:15px;color:var(--gris);min-height:1.5em}
+.controles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+@media(max-width:860px){.controles{grid-template-columns:minmax(0,1fr)}}
+.controles li{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:16px;font-size:15px;line-height:1.45;color:#3B4740}
+.controles b{display:block;color:var(--tinta);font-size:16.5px;margin-bottom:4px}
+.boton-r{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--rojo);margin-right:8px;vertical-align:-1px}
+
+/* computadora */
+.compu{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,3vw,40px);margin-top:34px;align-items:start}
+@media(max-width:900px){.compu{grid-template-columns:minmax(0,1fr)}}
+.compu .foto{border:1px solid var(--borde)}
+.lado{display:grid;gap:18px}
+.chat{display:grid;gap:10px}
+.burbuja{background:var(--pan);border:1px solid var(--borde);border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:16px;max-width:36ch}
+.burbuja small{display:block;font-size:12.5px;color:var(--tenue);margin-top:4px}
+.funcs li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid #1F2A24;font-size:15px;color:#B9C7BF}
+.funcs li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lima);margin-top:7px}
+
+/* cómo funciona */
+.arq{display:grid;grid-template-columns:minmax(0,1.15fr) 40px minmax(0,1fr) 40px minmax(0,.9fr);gap:10px;margin-top:36px;align-items:stretch}
+@media(max-width:960px){.arq{grid-template-columns:minmax(0,1fr)}}
+.bloque{border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
+.bloque h3{font-size:19px}
+.bloque .sub{font-size:14px;color:var(--gris);margin-top:-6px}
+.b-sens{background:var(--blanco);border:1px solid var(--linea)}
+.b-wio{background:var(--neg);color:var(--marfil)}.b-wio .sub{color:var(--tenue)}
+.b-pc{background:var(--blanco);border:1px solid var(--linea)}
+.sens{display:grid;gap:8px}
+.sens li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--pla)}
+.sens li b{font-family:"Space Grotesk",sans-serif;font-size:16px}
+.sens li span{font-size:14px;color:#3B4740}
+.sens li em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.v5{background:#FBE1DA;color:#A2341C}.v33{background:#E2EDE7;color:#2E5A46}
+.sens li small{grid-column:1/-1;font-size:13px;color:var(--gris)}
+.pasos-w li{padding:9px 0;border-top:1px solid #24312A;font-size:15px;line-height:1.4;color:#C9D4CD}
+.pasos-w li b{color:var(--marfil);font-weight:600}
+.b-pc li{padding:9px 0;border-top:1px solid var(--linea);font-size:15px;line-height:1.4;color:#3B4740}
+.b-pc li b{color:var(--tinta);font-weight:600}
+.cable{display:grid;place-items:center;align-content:center;gap:4px;color:var(--gris);font-size:12px;text-align:center}
+.cable svg{width:36px;height:24px}
+@media(max-width:960px){.cable{grid-auto-flow:column;gap:10px;padding:2px 0}.cable svg{transform:rotate(90deg)}}
+.nota5{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:24px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:16px 18px;max-width:900px}
+.nota5 .num{font-size:34px;color:var(--rojo)}
+.nota5 p{font-size:15.5px;line-height:1.5;color:#2F3B34}
+.nota5 p b{color:var(--tinta)}
+
+/* construcción */
+.proceso{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:34px;counter-reset:p}
+@media(max-width:900px){.proceso{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proceso li{counter-increment:p;background:var(--pan);border:1px solid var(--borde);border-radius:14px;padding:14px;font-size:14px;color:#B9C7BF;line-height:1.4}
+.proceso li b{display:block;color:var(--marfil);font-size:16px;margin-bottom:4px}
+.proceso li b::before{content:counter(p) " · ";color:var(--rojo)}
+.taller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:start}
+@media(max-width:900px){.taller{grid-template-columns:minmax(0,1fr)}}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tira .foto{aspect-ratio:3/4}
+.visor{position:relative;border-radius:18px;background:#05070A;height:min(52vh,460px);min-height:300px;touch-action:none;cursor:grab;overflow:hidden;border:1px solid #1F2A24}
+.visor canvas{width:100%;height:100%;display:block}
+.visor .msg{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--tenue)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tabs button{font:inherit;font-size:14px;min-height:40px;background:transparent;color:var(--marfil);border:1px solid var(--borde);border-radius:99px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--marfil);color:var(--neg);border-color:var(--marfil)}
+.medidas{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--tenue)}
+.medidas b{color:var(--marfil);font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:4px}
+.bajar{margin-top:12px;font-size:14.5px}.bajar a{color:var(--lima)}
+
+/* resultados */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:900px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cifra{border-top:3px solid var(--tinta);padding-top:12px;display:grid;gap:6px;align-content:start}
+.cifra .num{font-size:clamp(40px,4.6vw,62px);color:var(--tinta)}
+.cifra .num small{font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--gris)}
+.cifra span{font-size:14.5px;color:#3B4740;line-height:1.4}
+.logros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+@media(max-width:1000px){.logros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.logros{grid-template-columns:minmax(0,1fr)}}
+.logro{display:grid;gap:8px;align-content:start}
+.logro .foto{aspect-ratio:4/3;margin-bottom:6px}
+.logro .ok{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#2E5A46}
+.logro .ok::before{content:"";width:16px;height:16px;border-radius:50%;background:#2E5A46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat}
+.logro h3{font-size:19px}.logro p{font-size:14.5px;line-height:1.45;color:#3B4740}
+.voz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:52px;align-items:center;background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:clamp(18px,3vw,32px)}
+@media(max-width:860px){.voz{grid-template-columns:minmax(0,1fr)}}
+.voz .foto{aspect-ratio:4/3}
+.vbarras{display:grid;gap:12px;margin-top:16px}
+.vb{display:grid;grid-template-columns:78px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14.5px;font-variant-numeric:tabular-nums}
+.vb .t{height:16px;background:#ECE9DE;border-radius:4px;position:relative}
+.vb .t i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.vb .t .umb{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--rojo)}
+.vb b{text-align:right;font-weight:600}
+.vley{font-size:13px;color:var(--gris);margin-top:10px}.vley i{display:inline-block;width:2px;height:12px;background:var(--rojo);margin:0 6px -1px 0}
+
+/* alcance */
+#sigue{min-height:auto}
+.alcance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:34px}
+@media(max-width:860px){.alcance{grid-template-columns:minmax(0,1fr)}}
+.alcance h3{font-size:17px;color:var(--lima);margin-bottom:6px}
+.lista li{padding:14px 0;border-bottom:1px solid #1F2A24;font-size:15px;line-height:1.45;color:#B9C7BF}
+.lista b{display:block;color:var(--marfil);font-size:17px;font-weight:600;margin-bottom:2px}
+
+/* explora */
+.links{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:30px}
+@media(max-width:860px){.links{grid-template-columns:minmax(0,1fr)}}
+.lk{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:20px;transition:transform .15s,border-color .15s}
+.lk:hover,.lk:focus-visible{transform:translateY(-2px);border-color:var(--tinta)}
+.lk .t{font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:700}
+.lk .ds{font-size:14.5px;color:#3B4740}
+.lk .m{font-size:13px;font-weight:600;color:var(--gris);margin-top:8px}
+.lk.prim{background:var(--neg);color:var(--marfil);border-color:var(--neg)}
+.lk.prim .ds{color:#B9C7BF}.lk.prim .m{color:var(--lima)}
+.lk.prim .t::after{content:" ↓"}
+.lk[hidden]{display:none}
+.paquete{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,56px);margin-top:44px}
+@media(max-width:860px){.paquete{grid-template-columns:minmax(0,1fr)}}
+.paquete h3{margin-bottom:10px}
+.arbol li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14.5px}
+.arbol b{font-weight:500;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.arbol span{grid-column:1;color:#3B4740;font-size:14px}
+.arbol i{grid-column:2;grid-row:1/span 2;align-self:center;font-style:normal;font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid #B5B09D;color:var(--gris)}
+.rep{counter-reset:r}
+.rep li{counter-increment:r;display:grid;grid-template-columns:36px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--linea);font-size:14.5px;color:#3B4740}
+.rep li::before{content:counter(r);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--rojo);font-size:19px;grid-row:1/span 2}
+.rep b{color:var(--tinta);font-weight:600;display:block}
+details.refs{margin-top:44px;border:1px solid var(--linea);border-radius:14px;background:var(--blanco)}
+details.refs summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+details.refs summary::-webkit-details-marker{display:none}
+details.refs summary::after{content:"+";font-size:20px;line-height:1}
+details.refs[open] summary::after{content:"–"}
+details.refs ol{list-style:decimal;padding:0 18px 18px 40px;display:grid;gap:9px;font-size:13.5px;color:#3B4740;line-height:1.45}
+details.refs a{color:#2E5A46;white-space:nowrap}
+
+.lb{position:fixed;inset:0;background:rgba(5,8,6,.93);display:none;place-items:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:min(1200px,94vw);max-height:84vh;border-radius:12px}
+.lb p{color:var(--marfil);font-size:14px;margin-top:10px;text-align:center;max-width:80ch}
+.lb button{position:absolute;top:16px;right:18px;font:inherit;font-size:15px;background:transparent;color:var(--marfil);border:1px solid var(--tenue);border-radius:99px;padding:6px 14px;cursor:pointer}
+footer{padding:28px max(5vw,18px);background:var(--neg);color:var(--tenue);font-size:13.5px;line-height:1.6;border-top:1px solid #1F2A24}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:var(--marfil)}
+@media(max-width:600px){.nota5{grid-template-columns:minmax(0,1fr);gap:6px}.cols3{grid-template-columns:minmax(0,1fr)}.umbrales b{font-size:19px}}
+</style>
+</head>
+<body>
+<nav class="dots" aria-label="Secciones">
+ <a href="#inicio"><span>NIMBO</span></a><a href="#problema"><span>El problema</span></a><a href="#idea"><span>La propuesta</span></a><a href="#comunica"><span>Cómo comunica</span></a><a href="#reacciona"><span>Cómo reacciona</span></a><a href="#compu"><span>En la computadora</span></a><a href="#funciona"><span>Cómo funciona</span></a><a href="#construccion"><span>Diseño y construcción</span></a><a href="#resultados"><span>Resultados</span></a><a href="#sigue"><span>Alcance y siguiente paso</span></a><a href="#explora"><span>Explora el proyecto</span></a>
+</nav>
+<div class="pasar" aria-label="Cambiar de sección"><button type="button" id="ant" aria-label="Sección anterior">↑</button><button type="button" id="sig" aria-label="Sección siguiente">↓</button></div>
+
+<!-- PORTADA -->
+<section class="band" id="inicio">
+ <div class="wrap hero">
+  <div>
+   <div class="ojitos" aria-hidden="true"><i></i><i></i><b><s></s><s></s><s></s><s></s><s></s></b></div>
+   <h1>NIMBO</h1>
+   <p class="lead">Un monitor ambiental con forma de mascota de escritorio: mide el aire y te lo dice con una cara.</p>
+   <div class="chips" aria-label="Lo que mide">
+    <span style="color:var(--lima)">CO₂</span><span style="color:var(--coral)">Partículas</span><span style="color:var(--turq)">Temperatura</span><span style="color:var(--turq)">Humedad</span><span style="color:var(--marfil)">Vapores (TVOC)</span>
+   </div>
+   <p class="equipo">Prototipo funcional · Proyecto de Ingeniería 1<br><b>Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida</b></p>
+   <p class="pista"><kbd>→</kbd> para avanzar</p>
+  </div>
+  <figure class="hfoto"><div class="foto"><img src="bitacora/22_nimbo_feliz.jpg" alt="NIMBO terminado: carcasa blanca impresa en 3D, botones rojos y pantalla con ojos lima sonrientes" width="1000" height="1333"></div><figcaption class="cap">El prototipo terminado, con el aire en buen estado.</figcaption></figure>
+ </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="band cla" id="problema">
+ <div class="wrap">
+  <p class="eti">El problema</p>
+  <h2>El aire de un cuarto cerrado cambia sin que lo notemos</h2>
+  <p class="lead">El CO₂ que exhalamos no se ve ni se huele. Afuera hay unas 425 partes por millón (ppm); en un cuarto ocupado y sin ventilar, sube con cada respiración. <a class="ref" href="https://gml.noaa.gov/ccgg/trends/global.html" target="_blank" rel="noopener">NOAA</a></p>
+  <div class="escala" role="img" aria-label="Escala de CO₂ de 400 a 2600 ppm con los colores de NIMBO: lima hasta 1000, marfil de 1000 a 1500 y coral arriba de 1500">
+   <div class="barra" id="barraco2"></div>
+   <div class="ejes"><span>400 ppm</span><span>2600 ppm</span></div>
+   <div class="marcas" id="marcas"></div>
+  </div>
+  <div class="estudio">
+   <div>
+    <h3 style="font-size:clamp(22px,2.2vw,28px)">¿Afecta cómo pensamos?</h3>
+    <p class="lead" style="font-size:17px">En un estudio, 22 adultos trabajaron en una sala tipo oficina durante sesiones de 2.5 horas, sin saber el nivel de CO₂. Con más CO₂, bajaron sus resultados en pruebas de toma de decisiones. <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3548274/" target="_blank" rel="noopener">Satish et al., 2012</a></p>
+    <p class="peq" style="margin-top:14px;max-width:56ch">Otros experimentos con CO₂ puro no encontraron ese efecto (<a class="ref" href="https://orbit.dtu.dk/en/publications/effects-of-exposure-to-carbon-dioxide-and-bioeffluents-on-perceiv/" target="_blank" rel="noopener">Zhang et al., 2017</a>; <a class="ref" href="https://discovery.ucl.ac.uk/id/eprint/10180048/1/1-s2.0-S0360132323009940-main.pdf" target="_blank" rel="noopener">Chen et al., 2023</a>). En lo que sí hay acuerdo es en que el CO₂ indica qué tanto se renueva el aire de un cuarto ocupado. <a class="ref" href="https://www.ashrae.org/File%20Library/Technical%20Resources/Technical%20FAQs/TC-04.03-FAQ-35.pdf" target="_blank" rel="noopener">ASHRAE</a></p>
+   </div>
+   <div class="cols3" role="group" aria-label="Escalas de toma de decisiones que bajaron según el nivel de CO₂, Satish et al. 2012">
+    <div class="col"><span class="num">600</span><small>ppm · referencia</small><div class="cuadros"><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i><i class="q r"></i></div><p>9 escalas medidas.</p></div>
+    <div class="col"><span class="num">1000</span><small>ppm</small><div class="cuadros"><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q"></i><i class="q"></i><i class="q"></i></div><p><b>6 de 9</b> bajaron de forma moderada.</p></div>
+    <div class="col"><span class="num">2500</span><small>ppm</small><div class="cuadros"><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q b"></i><i class="q"></i><i class="q"></i></div><p><b>7 de 9</b> bajaron mucho, sobre todo iniciativa y estrategia.</p></div>
+   </div>
+  </div>
+  <ul class="otros">
+   <li><b>Partículas finas (PM2.5)</b><p>Polvo y humo tan pequeños que llegan a los pulmones. La OMS recomienda no pasar de 15 µg/m³ en promedio de 24 horas. <a class="ref" href="https://www.who.int/publications/i/item/9789240034228" target="_blank" rel="noopener">OMS, 2021</a></p></li>
+   <li><b>Humedad</b><p>Debajo de 60 %, idealmente entre 30 y 50 %, para evitar el moho. <a class="ref" href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">EPA</a></p></li>
+   <li><b>Vapores (TVOC)</b><p>Pinturas, limpiadores y aromatizantes sueltan gases que, adentro, llegan a estar hasta 10 veces más concentrados que afuera. <a class="ref" href="https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality" target="_blank" rel="noopener">EPA</a></p></li>
+  </ul>
+ </div>
+</section>
+
+<!-- PROPUESTA -->
+<section class="band cla" id="idea" style="background:var(--blanco)">
+ <div class="wrap">
+  <div class="g2">
+   <div>
+    <p class="eti">La propuesta</p>
+    <h2>Una mascota que te dice cómo está el aire</h2>
+    <p class="lead">Un medidor muestra números que hay que interpretar. NIMBO los convierte en una expresión y un color, y deja las cifras a un botón de distancia.</p>
+    <ul class="razones">
+     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0B0F0D"/><ellipse cx="15" cy="21" rx="5" ry="7" fill="#D4F05A"/><ellipse cx="29" cy="21" rx="5" ry="7" fill="#D4F05A"/></svg><div><b>Se lee de un vistazo</b><span>Lima, marfil o coral: el color dice cómo está el aire; la expresión, qué tanto. No hace falta detenerse a leer.</span></div></li>
+     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#E8452C"/><circle cx="22" cy="22" r="8" fill="#fff" opacity=".9"/></svg><div><b>Invita a mirarlo</b><span>Responde cuando lo tocas, le hablas o lo inclinas. Lo diseñamos para que sea un objeto con el que dan ganas de interactuar.</span></div></li>
+     <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#8ECBC0"/><g fill="#0B0F0D"><rect x="12" y="24" width="3" height="5"/><rect x="17" y="21" width="3" height="8"/><rect x="22" y="18" width="3" height="11"/><rect x="27" y="21" width="3" height="8"/></g></svg><div><b>Acompaña sin regañar</b><span>Su personalidad es la de un compañero de escritorio: un monitor ambiental, no un policía del CO₂.</span></div></li>
+    </ul>
+   </div>
+   <div class="dosfotos">
+    <figure><div class="foto ilusf"><svg class="ilus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 390" role="img" aria-label="NIMBO cambiando de cara: sonrisa, risa, ¡ya! y dormido"><style>.cara{transform-box:view-box;transform-origin:146px 160px;animation:turno 12s infinite}
+.c1{animation-delay:-9s}.c2{animation-delay:-6s}.c3{animation-delay:-3s}
+@keyframes turno{0%{opacity:0;transform:scaleY(.08)}3%,22%{opacity:1;transform:scaleY(1)}25%,100%{opacity:0;transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.cara{animation:none}.c1,.c2,.c3{opacity:0}}</style>
+<ellipse cx="153" cy="366" rx="128" ry="9" fill="#000" opacity=".22"/>
+<path d="M41 71 L53 61 H266 L254 71 Z" fill="#F8F7F1"/>
+<g fill="#F26B45"><rect x="78" y="56" width="26" height="10" rx="4"/><rect x="111" y="56" width="26" height="10" rx="4"/><rect x="144" y="56" width="26" height="10" rx="4"/></g>
+<g fill="#C9502F"><rect x="78" y="62" width="26" height="4" rx="2"/><rect x="111" y="62" width="26" height="4" rx="2"/><rect x="144" y="62" width="26" height="4" rx="2"/></g>
+<path d="M254 72 L266 62 V350 L254 362 Z" fill="#DCD8C8"/>
+<rect x="38" y="70" width="218" height="292" rx="9" fill="#F1EFE6"/>
+<rect x="38" y="356" width="218" height="6" rx="3" fill="#2F3531" opacity=".55"/>
+<rect x="54" y="96" width="186" height="134" rx="7" fill="#0B0F0D"/>
+<rect x="74" y="106" width="144" height="108" rx="2" fill="#05070A"/>
+<g class="cara c0"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="146" width="7" height="7"/><rect x="150" y="151" width="7" height="7"/><rect x="160" y="153" width="7" height="7"/><rect x="170" y="151" width="7" height="7"/><rect x="180" y="146" width="7" height="7"/></g></g></g><g class="cara c1"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="148.5" width="7" height="7"/><rect x="150" y="146.5" width="7" height="11"/><rect x="160" y="145.0" width="7" height="14"/><rect x="170" y="146.5" width="7" height="11"/><rect x="180" y="148.5" width="7" height="7"/></g></g></g><g class="cara c2"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><defs><clipPath id="yaL"><polygon points="40,91 120,138 120,175 40,175"/></clipPath><clipPath id="yaR"><polygon points="200,138 280,91 280,175 200,175"/></clipPath></defs><ellipse cx="87" cy="124" rx="27" ry="27" clip-path="url(#yaL)"/><ellipse cx="233" cy="124" rx="27" ry="27" clip-path="url(#yaR)"/><g fill="#F26B45"><rect x="140" y="160" width="7" height="7"/><rect x="150" y="155" width="7" height="7"/><rect x="160" y="160" width="7" height="7"/><rect x="170" y="155" width="7" height="7"/><rect x="180" y="160" width="7" height="7"/></g></g></g><g class="cara c3"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M68,138 H118 A25,26 0 0 1 68,138 Z"/><path d="M202,138 H252 A25,26 0 0 1 202,138 Z"/><g fill="#8ECBC0"><rect x="146" y="158" width="7" height="14"/><rect x="157" y="158" width="7" height="14"/><rect x="168" y="158" width="7" height="14"/></g></g></g>
+<rect x="66" y="239" width="24" height="7" rx="3.5" fill="none" stroke="#C9C4B2" stroke-width="2"/>
+<circle cx="174" cy="243" r="1.8" fill="#C9C4B2"/>
+<g fill="#C9C4B2"><circle cx="60.0" cy="312.0" r="2.1"/><circle cx="68.5" cy="312.0" r="2.1"/><circle cx="77.0" cy="312.0" r="2.1"/><circle cx="85.5" cy="312.0" r="2.1"/><circle cx="94.0" cy="312.0" r="2.1"/><circle cx="60.0" cy="320.5" r="2.1"/><circle cx="68.5" cy="320.5" r="2.1"/><circle cx="77.0" cy="320.5" r="2.1"/><circle cx="85.5" cy="320.5" r="2.1"/><circle cx="94.0" cy="320.5" r="2.1"/><circle cx="60.0" cy="329.0" r="2.1"/><circle cx="68.5" cy="329.0" r="2.1"/><circle cx="77.0" cy="329.0" r="2.1"/><circle cx="85.5" cy="329.0" r="2.1"/><circle cx="94.0" cy="329.0" r="2.1"/><circle cx="60.0" cy="337.5" r="2.1"/><circle cx="68.5" cy="337.5" r="2.1"/><circle cx="77.0" cy="337.5" r="2.1"/><circle cx="85.5" cy="337.5" r="2.1"/><circle cx="94.0" cy="337.5" r="2.1"/><circle cx="112.0" cy="325.0" r="2.1"/><circle cx="120.5" cy="325.0" r="2.1"/><circle cx="129.0" cy="325.0" r="2.1"/><circle cx="137.5" cy="325.0" r="2.1"/><circle cx="146.0" cy="325.0" r="2.1"/><circle cx="154.5" cy="325.0" r="2.1"/><circle cx="120.5" cy="333.0" r="2.1"/><circle cx="129.0" cy="333.0" r="2.1"/><circle cx="137.5" cy="333.0" r="2.1"/><circle cx="146.0" cy="333.0" r="2.1"/><circle cx="180.0" cy="272.0" r="2.1"/><circle cx="188.6" cy="272.0" r="2.1"/><circle cx="197.2" cy="272.0" r="2.1"/><circle cx="205.8" cy="272.0" r="2.1"/><circle cx="214.4" cy="272.0" r="2.1"/><circle cx="223.0" cy="272.0" r="2.1"/><circle cx="180.0" cy="280.6" r="2.1"/><circle cx="188.6" cy="280.6" r="2.1"/><circle cx="197.2" cy="280.6" r="2.1"/><circle cx="205.8" cy="280.6" r="2.1"/><circle cx="214.4" cy="280.6" r="2.1"/><circle cx="223.0" cy="280.6" r="2.1"/><circle cx="180.0" cy="289.2" r="2.1"/><circle cx="188.6" cy="289.2" r="2.1"/><circle cx="197.2" cy="289.2" r="2.1"/><circle cx="205.8" cy="289.2" r="2.1"/><circle cx="214.4" cy="289.2" r="2.1"/><circle cx="223.0" cy="289.2" r="2.1"/><circle cx="180.0" cy="297.8" r="2.1"/><circle cx="188.6" cy="297.8" r="2.1"/><circle cx="197.2" cy="297.8" r="2.1"/><circle cx="205.8" cy="297.8" r="2.1"/><circle cx="214.4" cy="297.8" r="2.1"/><circle cx="223.0" cy="297.8" r="2.1"/><circle cx="180.0" cy="306.4" r="2.1"/><circle cx="188.6" cy="306.4" r="2.1"/><circle cx="197.2" cy="306.4" r="2.1"/><circle cx="205.8" cy="306.4" r="2.1"/><circle cx="214.4" cy="306.4" r="2.1"/><circle cx="223.0" cy="306.4" r="2.1"/><circle cx="180.0" cy="315.0" r="2.1"/><circle cx="188.6" cy="315.0" r="2.1"/><circle cx="197.2" cy="315.0" r="2.1"/><circle cx="205.8" cy="315.0" r="2.1"/><circle cx="214.4" cy="315.0" r="2.1"/><circle cx="223.0" cy="315.0" r="2.1"/><circle cx="180.0" cy="323.6" r="2.1"/><circle cx="188.6" cy="323.6" r="2.1"/><circle cx="197.2" cy="323.6" r="2.1"/><circle cx="205.8" cy="323.6" r="2.1"/><circle cx="214.4" cy="323.6" r="2.1"/><circle cx="223.0" cy="323.6" r="2.1"/><circle cx="180.0" cy="332.2" r="2.1"/><circle cx="188.6" cy="332.2" r="2.1"/><circle cx="197.2" cy="332.2" r="2.1"/><circle cx="205.8" cy="332.2" r="2.1"/><circle cx="214.4" cy="332.2" r="2.1"/><circle cx="223.0" cy="332.2" r="2.1"/></g>
+<circle cx="214" cy="244" r="20" fill="#C9502F"/><circle cx="214" cy="241" r="19" fill="#F26B45"/>
+<ellipse cx="208" cy="234" rx="7" ry="4" fill="#fff" opacity=".18"/>
+</svg></div><figcaption class="cap">Sonrisa, risa, «¡YA!» y dormido: sus caras cambian solas.</figcaption></figure>
+    <figure><div class="foto"><img src="bitacora/23_nimbo_enojado.jpg" alt="NIMBO enojado después de varios toques" width="1000" height="1333" loading="lazy"></div><figcaption class="cap">«¡YA!»: después de 4 toques.</figcaption></figure>
+   </div>
+  </div>
+  <ol class="objetivos" aria-label="Objetivos del proyecto">
+   <li><b>Medir</b>la calidad del aire con sensores reales</li>
+   <li><b>Comunicar</b>el estado sin obligar a leer cifras</li>
+   <li><b>Responder</b>a la interacción de quien lo usa</li>
+   <li><b>Registrar</b>los datos en una computadora</li>
+  </ol>
+ </div>
+</section>
+
+<!-- CÓMO COMUNICA -->
+<section class="band osc" id="comunica">
+ <div class="wrap">
+  <p class="eti">Cómo comunica</p>
+  <h2>Cinco expresiones, tres colores</h2>
+  <p class="lead">Elige un estado para ver la cara que pone NIMBO y a partir de qué lecturas.</p>
+  <div class="consola">
+   <div class="marco"><svg id="pantEstado" class="pant" viewBox="0 0 320 240" role="img" aria-label="Cara de NIMBO"></svg></div>
+   <div>
+    <div class="botones" id="selEstado" role="group" aria-label="Estado del aire"></div>
+    <div class="estado" aria-live="polite">
+     <h3 id="eNombre"></h3>
+     <p class="que" id="eQue"></p>
+     <div class="umbrales"><div><small>CO₂</small><b id="eCo2"></b></div><div><small>Partículas PM2.5</small><b id="ePm"></b></div></div>
+    </div>
+   </div>
+  </div>
+  <ul class="reglas">
+   <li><b>Manda la lectura más alta</b>El estado lo decide la peor entre CO₂, PM2.5, PM10 y el índice del sensor de vapores. Si el CO₂ está bien pero hay humo, NIMBO reacciona al humo.</li>
+   <li><b>No se alarma porque le respires cerca</b>Usa promedios de 5 minutos y filtra los picos breves de CO₂; para mejorar de estado, la lectura tiene que bajar con margen, así la cara no parpadea.</li>
+   <li><b>Cortes apoyados en referencias</b>En partículas coinciden con el índice de la EPA (<a class="ref" href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf" target="_blank" rel="noopener">2024</a>); en CO₂, 1000 ppm es la referencia usual de buena ventilación.</li>
+  </ul>
+  <div class="capas">
+   <div class="capa"><div class="foto"><img src="bitacora/caras_39.jpg" alt="Expresiones de NIMBO en su pantalla" width="990" height="1110" loading="lazy" style="object-fit:cover;object-position:50% 0"></div><b>La cara</b><span>De un vistazo, cómo está el aire.</span></div>
+   <div class="capa"><div class="foto"><img src="media/web_valores.jpg" alt="Valores en vivo de CO₂, PM2.5, PM10, temperatura, humedad y vapores" width="850" height="450" loading="lazy"></div><b>Pantalla DATOS</b><span>Las cifras de cada sensor en el propio NIMBO.</span></div>
+   <div class="capa"><div class="foto"><img src="media/historico.jpg" alt="Pantalla HISTÓRICO con gráficas de CO₂ y PM2.5" width="660" height="700" loading="lazy"></div><b>Pantalla HISTÓRICO</b><span>Gráficas de las últimas horas, con franjas por nivel.</span></div>
+   <div class="capa"><div class="foto"><img src="media/web_panel.jpg" alt="Página web de NIMBO" width="1200" height="887" loading="lazy" style="object-fit:cover"></div><b>En la computadora</b><span>Valores en vivo, gráficas de 1, 6 y 24 h y chat.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- CÓMO REACCIONA -->
+<section class="band cla" id="reacciona">
+ <div class="wrap">
+  <p class="eti">Cómo reacciona</p>
+  <h2>Se toca, se inclina, se le habla</h2>
+  <p class="lead">El Wio Terminal siente los toques y la inclinación con su acelerómetro, y la voz con su micrófono, que solo mide el volumen. Prueba aquí lo que mostramos en vivo.</p>
+  <div class="consola">
+   <div>
+    <div class="marco"><svg id="pantGesto" class="pant" viewBox="0 0 320 240" role="img" aria-label="Reacción de NIMBO"></svg></div>
+    <p class="dicho" id="gDicho" aria-live="polite"></p>
+   </div>
+   <div class="gestos" id="selGesto" role="group" aria-label="Interacciones"></div>
+  </div>
+  <ul class="controles">
+   <li><b><span class="boton-r"></span>Botones y joystick</b>A acaricia y vuelve a la cara; B cambia de pantalla (cara, datos, gráficas y ajustes); C silencia. El clic del joystick le pide a la IA un comentario sobre el aire.</li>
+   <li><b>Rutinas propias</b>Te saluda en la mañana y baila cuando abres la ventana y el CO₂ baja rápido. Si nadie le hace caso, a los 8 minutos se aburre y a los 20 se duerme.</li>
+   <li><b>La boca es tu voz</b>Fue idea del equipo: las barras del volumen del micrófono se convirtieron en su boca, que sube y baja cuando le hablas.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- COMPUTADORA -->
+<section class="band osc" id="compu">
+ <div class="wrap">
+  <p class="eti">En la computadora</p>
+  <h2>Conectado por USB, NIMBO también platica</h2>
+  <p class="lead">Un programa en Python guarda cada lectura, abre una página web local con la cara, los valores y las gráficas, y conecta a NIMBO con una IA para conversar sobre el aire.</p>
+  <div class="compu">
+   <figure><div class="foto"><img src="media/web_panel.jpg" alt="Página web de NIMBO con la cara, valores en vivo, gráficas de CO₂ y PM2.5 y chat" width="1200" height="887" loading="lazy"></div><figcaption class="cap">La página web de NIMBO: estado, valores en vivo, historial y chat.</figcaption></figure>
+   <div class="lado">
+    <figure><div class="foto" style="background:#0F1A14"><img src="media/web_grafica.jpg" alt="Gráfica de 6 horas de CO₂ y PM2.5 en la página web" width="765" height="450" loading="lazy"></div><figcaption class="cap">Gráfica de 6 h con datos reales, dibujada igual que la pantalla HISTÓRICO.</figcaption></figure>
+    <div class="chat" aria-label="Mensajes reales de NIMBO">
+     <p class="burbuja">Se siente mucha humedad. Mejor no secar ropa adentro.<small>NIMBO en el chat</small></p>
+     <p class="burbuja">Me da sueñito por el CO₂. ¿Abrimos la ventana un rato?<small>NIMBO al clic del joystick</small></p>
+    </div>
+    <ul class="funcs">
+     <li>Registro de una lectura cada 10 segundos</li>
+     <li>Gráficas de 1, 6 y 24 h que incluyen el historial de la microSD</li>
+     <li>Chat con Gemini (Google), que responde con las lecturas reales</li>
+     <li>Un estilo tierno, elegido por el equipo entre cuatro</li>
+     <li>Botón para silenciar a NIMBO desde la página</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="band cla" id="funciona">
+ <div class="wrap">
+  <p class="eti">Cómo funciona</p>
+  <h2>De la lectura a la cara</h2>
+  <div class="arq">
+   <div class="bloque b-sens"><h3>Cuatro sensores</h3><p class="sub">miden el aire</p>
+    <ul class="sens">
+     <li><b>SCD30</b><span>CO₂ por infrarrojo (NDIR)</span><em class="v5">5 V</em><small>Mide cuánta luz infrarroja absorbe el gas.</small></li>
+     <li><b>PMS5003</b><span>Partículas PM1, PM2.5 y PM10</span><em class="v5">5 V</em><small>Un ventilador y un láser cuentan lo que rebota.</small></li>
+     <li><b>AHT21</b><span>Temperatura y humedad</span><em class="v33">3.3 V</em></li>
+     <li><b>ENS160</b><span>Vapores (TVOC) e índice de 1 a 5</span><em class="v33">3.3 V</em></li>
+    </ul></div>
+   <div class="cable" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>I²C · UART</div>
+   <div class="bloque b-wio"><h3>Wio Terminal</h3><p class="sub">el cerebro y la cara</p>
+    <ul class="pasos-w">
+     <li><b>Procesa:</b> promedia 5 min, filtra picos y elige el estado con la lectura más alta.</li>
+     <li><b>Expresa:</b> dibuja la cara y reacciona a toques, voz y posición.</li>
+     <li><b>Recuerda:</b> guarda una lectura por minuto en su microSD.</li>
+     <li><b>Se cuida:</b> si un sensor deja de responder, lo detecta y lo reinicia.</li>
+    </ul></div>
+   <div class="cable" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>USB</div>
+   <div class="bloque b-pc"><h3>Computadora</h3><p class="sub">agrega lo que no cabe en el Wio</p>
+    <ul>
+     <li><b>Registro</b> de cada lectura en un archivo</li>
+     <li><b>Página web</b> local con gráficas</li>
+     <li><b>IA</b> para el chat y los comentarios</li>
+     <li><b>La hora</b> para sus rutinas</li>
+    </ul></div>
+  </div>
+  <div class="nota5">
+   <span class="num">5 V</span>
+   <p><b>El sensor de CO₂ pasó de 3.3 V a 5 V.</b> Su rango es de 3.3 a 5.5 V y a 3.3 V trabajaba en el mínimo, con picos de consumo al medir. Al alimentarlo a 5 V dejaron de aparecer las fallas de comunicación que veíamos en las pruebas; sus líneas I²C siguen a 3 V, así que el bus del Wio no cambió.</p>
+  </div>
+  <p class="peq" style="margin-top:16px">Sin computadora, NIMBO sigue midiendo, mostrando su cara y guardando su historial.</p>
+ </div>
+</section>
+
+<!-- CONSTRUCCIÓN -->
+<section class="band osc" id="construccion">
+ <div class="wrap">
+  <p class="eti">Diseño y construcción</p>
+  <h2>Una carcasa hecha a la medida de cada componente</h2>
+  <ol class="proceso">
+   <li><b>Medir</b>Cada sensor con sus cables, sobre el modelo 3D oficial del Wio Terminal.</li>
+   <li><b>Modelar</b>Modelo paramétrico en OpenSCAD que comprueba solo que todo cabe.</li>
+   <li><b>Imprimir</b>PLA+ blanco en una Prusa MK4S, con balsa; botones en PLA+ rojo.</li>
+   <li><b>Armar</b>Clips para el Wio, ranuras para los sensores y tornillos M3.</li>
+   <li><b>Calibrar</b>Temperatura −9.6 °C y humedad −15 %, contra termómetro e higrómetro.</li>
+  </ol>
+  <div class="taller">
+   <div>
+    <div class="visor" id="visor"><canvas id="lienzo" aria-label="Modelo 3D de la carcasa; arrastra para girarlo"></canvas><span class="msg" id="vmsg">Cargando modelo…</span></div>
+    <div class="tabs" role="group" aria-label="Pieza del modelo 3D">
+     <button type="button" data-f="ENSAMBLE" aria-pressed="true">Armado</button><button type="button" data-f="FRENTE" aria-pressed="false">Frente</button><button type="button" data-f="TRASERO" aria-pressed="false">Trasero</button><button type="button" data-f="BOTONES" aria-pressed="false">Botones</button>
+    </div>
+    <div class="medidas"><span><b>110</b>mm de alto</span><span><b>82</b>de ancho</span><span><b>60</b>de fondo</span><span><b>3</b>piezas</span></div>
+    <p class="bajar"><a href="descargas/NIMBO_carcasa.zip" download>Descargar los STL y el modelo OpenSCAD (ZIP, 0.3 MB)</a></p>
+   </div>
+   <div>
+    <div class="tira">
+     <figure><div class="foto"><img src="media/impresion.jpg" alt="Carcasa imprimiéndose en la Prusa MK4S" width="700" height="933" loading="lazy"></div><figcaption class="cap">Impresión en PLA+.</figcaption></figure>
+     <figure><div class="foto"><img src="media/sensores.jpg" alt="Sensores montados en la pieza" width="700" height="933" loading="lazy"></div><figcaption class="cap">Sensores en su lugar.</figcaption></figure>
+     <figure><div class="foto"><img src="media/primer_armado.jpg" alt="NIMBO armado encendiendo por primera vez" width="700" height="933" loading="lazy"></div><figcaption class="cap">Primer encendido.</figcaption></figure>
+    </div>
+    <p class="lead" style="font-size:16.5px">El frente sostiene el Wio y los sensores; el trasero cierra con rejillas para que circule el aire y quede espacio para el ventilador del sensor de partículas; los botones rojos extienden A, B, C y el joystick.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="band cla" id="resultados">
+ <div class="wrap">
+  <p class="eti">Resultados</p>
+  <h2>Un prototipo que funciona de punta a punta</h2>
+  <p class="lead">Sensores, electrónica, firmware, carcasa, software e inteligencia artificial integrados en un solo objeto que cumple los cuatro objetivos del proyecto.</p>
+  <div class="cifras">
+   <div class="cifra"><span class="num">5</span><span>variables del aire medidas en tiempo real por cuatro sensores</span></div>
+   <div class="cifra"><span class="num">−9.6<small>°C</small></span><span>corrección que hizo coincidir la temperatura con el termómetro en distintos entornos</span></div>
+   <div class="cifra"><span class="num">470<small>ppm</small></span><span>de CO₂ al aire libre, el valor esperado, con compensación de altitud a 2140 m</span></div>
+   <div class="cifra"><span class="num">1.1<small>s</small></span><span>tiempo mediano de respuesta de la IA en 172 respuestas</span></div>
+  </div>
+  <div class="logros">
+   <article class="logro"><div class="foto"><img src="media/sensores.jpg" alt="Sensores montados dentro de la carcasa" width="700" height="933" loading="lazy"></div><span class="ok">Mide</span><h3>Sensores reales, calibrados</h3><p>CO₂, partículas, temperatura, humedad y vapores, comparados con instrumentos. El humo de un cerillo llevó las partículas de 0 a 250 µg/m³ y de regreso.</p></article>
+   <article class="logro"><div class="foto" style="background:#000"><img src="bitacora/caras_39.jpg" alt="Expresiones de NIMBO en su pantalla" width="990" height="1110" loading="lazy" style="object-position:50% 0"></div><span class="ok">Comunica</span><h3>El aire de un vistazo</h3><p>Cinco expresiones y tres colores que cambian solos con las lecturas, con las cifras y las gráficas en sus pantallas DATOS e HISTÓRICO.</p></article>
+   <article class="logro"><div class="foto"><img src="media/nimbo_ya.jpg" alt="NIMBO enojado después de cuatro toques" width="700" height="933" loading="lazy"></div><span class="ok">Responde</span><h3>Una mascota que reacciona</h3><p>Toques, voz e inclinación comprobados con una prueba guiada dentro de la carcasa cerrada; saludo de la mañana y baile al ventilar, verificados.</p></article>
+   <article class="logro"><div class="foto" style="background:#0B0F0D"><img src="media/web_panel.jpg" alt="Página web de NIMBO con gráficas y chat" width="1200" height="887" loading="lazy"></div><span class="ok">Registra y conversa</span><h3>Datos e IA en la computadora</h3><p>Historial propio en la microSD y, por USB, registro, página web con gráficas y chat con lecturas reales.</p></article>
+  </div>
+  <div class="voz">
+   <div>
+    <h3 style="font-size:clamp(22px,2.2vw,28px)">Aprendió a distinguir tu voz</h3>
+    <p class="lead" style="font-size:16.5px">Con NIMBO ya cerrado, la carcasa atenuaba el micrófono. Programamos una prueba guiada en su pantalla y con sus mediciones hicimos que la voz se detecte en relación con el ruido del lugar.</p>
+    <div class="vbarras" role="img" aria-label="Nivel del micrófono en la prueba guiada: silencio 421, voz 1214, palmada 2138; umbral de voz 813">
+     <div class="vb"><span>Silencio</span><div class="t"><i style="width:14.1%;background:#C7D5CB"></i><span class="umb" style="left:27.1%"></span></div><b>421</b></div>
+     <div class="vb"><span>Voz</span><div class="t"><i style="width:40.5%;background:var(--turq)"></i><span class="umb" style="left:27.1%"></span></div><b>1214</b></div>
+     <div class="vb"><span>Palmada</span><div class="t"><i style="width:71.3%;background:var(--coral)"></i><span class="umb" style="left:27.1%"></span></div><b>2138</b></div>
+    </div>
+    <p class="vley"><i></i>umbral de voz (813): todo lo que lo rebasa, NIMBO lo escucha</p>
+   </div>
+   <figure><div class="foto"><img src="bitacora/21_prueba_guiada_ajustada.jpg" alt="Pantalla de la prueba guiada: voz, susto, toques e inclinación correctos" width="1000" height="1333" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Prueba guiada en el dispositivo: voz, susto, toques e inclinación correctos.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ALCANCE -->
+<section class="band osc" id="sigue">
+ <div class="wrap">
+  <p class="eti">Alcance y siguiente paso</p>
+  <h2>Lo que es hoy y hacia dónde puede crecer</h2>
+  <div class="alcance">
+   <div><h3>Alcance del prototipo</h3><ul class="lista">
+    <li><b>Un monitor para saber cuándo ventilar</b>Usa sensores de bajo costo con calibración práctica y cortes definidos por el equipo; no sustituye a un instrumento certificado.</li>
+    <li><b>Autónomo en lo esencial</b>Mide, muestra su cara y guarda su historial por sí solo; la página web y la IA funcionan con la computadora conectada.</li>
+   </ul></div>
+   <div><h3>Siguiente iteración</h3><ul class="lista">
+    <li><b>Conexión propia</b>Usar el Wi-Fi que ya trae el Wio Terminal para no depender de la computadora.</li>
+    <li><b>Más compacto y con batería</b>Una placa propia en lugar de protoboard y cables, para llevarlo de un cuarto a otro.</li>
+    <li><b>Más tiempo y más personas</b>Semanas de uso continuo y pruebas con usuarios que no lo conozcan.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- EXPLORA -->
+<section class="band cla" id="explora">
+ <div class="wrap">
+  <p class="eti">Explora el proyecto</p>
+  <h2>Todo el material, abierto para consultar</h2>
+  <p class="lead">El código, los modelos 3D, los datos de las pruebas y la bitácora que cuenta paso a paso cómo desarrollamos NIMBO.</p>
+  <div class="links">
+   <a class="lk prim" href="descargas/NIMBO_completo.zip" download><span class="t">Proyecto completo</span><span class="ds">Firmware, programa, carcasa, guías, bitácora, datos y fotos</span><span class="m">ZIP · 8.4 MB</span></a>
+   <a class="lk" href="bitacora.html"><span class="t">Bitácora y reporte</span><span class="ds">Pruebas, decisiones, calibración y criterios de clasificación</span><span class="m">Página</span></a>
+   <a class="lk" href="descargas/NIMBO_carcasa.zip" download><span class="t">Modelos 3D</span><span class="ds">STL para imprimir y modelo OpenSCAD editable</span><span class="m">ZIP · 0.3 MB</span></a>
+   <a class="lk" id="repo" href="#" hidden><span class="t">Repositorio en GitHub</span><span class="ds">El código y su historial de cambios</span><span class="m">GitHub</span></a>
+  </div>
+  <div class="paquete">
+   <div>
+    <h3>Qué trae el paquete</h3>
+    <ul class="arbol">
+     <li><b>firmware/final/</b><span>Firmware del Wio Terminal</span><i>final</i></li>
+     <li><b>carcasa/final/</b><span>FRENTE, TRASERO y BOTONES en STL, y el modelo OpenSCAD</span><i>final</i></li>
+     <li><b>pc/</b><span>Programa de la computadora, arranque para Mac, prueba de la IA y dependencias</span><i>final</i></li>
+     <li><b>guias/</b><span>Conexiones, firmware, carcasa y programa, paso a paso</span><i>guías</i></li>
+     <li><b>datos/</b><span>Registro de uso, eventos de la IA y los scripts que calculan cada cifra</span><i>pruebas</i></li>
+     <li><b>firmware/historial/ · carcasa/historial/</b><span>Versiones anteriores, para ver la evolución</span><i>historial</i></li>
+     <li><b>FICHA.md · BITACORA.md · README.md</b><span>Datos de referencia, bitácora y documentación, con fotos por etapa</span><i>docs</i></li>
+    </ul>
+    <p class="cap">Sin claves de API: la clave gratuita de Gemini la pone cada quien. Para reutilizar el material, contacta al equipo.</p>
+   </div>
+   <div>
+    <h3>Reprodúcelo en cuatro pasos</h3>
+    <ol class="rep">
+     <li><b>Conectar</b>Cuatro sensores al Wio Terminal con una mini protoboard.</li>
+     <li><b>Cargar el firmware</b>Arduino IDE, la placa del Wio Terminal y las bibliotecas de los sensores.</li>
+     <li><b>Imprimir y armar</b>Tres piezas en PLA+, con balsa, y tornillos M3.</li>
+     <li><b>Arrancar el programa</b>Python 3 y una clave gratuita de Gemini.</li>
+    </ol>
+    <p class="cap">Cada paso tiene su guía en la carpeta <b>guias/</b>.</p>
+   </div>
+  </div>
+  <details class="refs"><summary>Referencias</summary><ol>
+   <li>NOAA Global Monitoring Laboratory. Trends in atmospheric carbon dioxide: global monthly mean. <a href="https://gml.noaa.gov/ccgg/trends/global.html" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>Satish, U., Mendell, M. J., Shekhar, K., Hotchi, T., Sullivan, D., Streufert, S. y Fisk, W. J. (2012). Is CO₂ an indoor pollutant? Direct effects of low-to-moderate CO₂ concentrations on human decision-making performance. <i>Environmental Health Perspectives</i>, 120(12), 1671–1677. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3548274/" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>Zhang, X., Wargocki, P., Lian, Z. y Thyregod, C. (2017). Effects of exposure to carbon dioxide and bioeffluents on perceived air quality, self-assessed acute health symptoms, and cognitive performance. <i>Indoor Air</i>, 27(1), 47–64. <a href="https://orbit.dtu.dk/en/publications/effects-of-exposure-to-carbon-dioxide-and-bioeffluents-on-perceiv/" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>Chen, D., Huebner, G., Bagkeris, E., Ucci, M. y Mumovic, D. (2023). Effects of short-term exposure to moderate pure carbon dioxide levels on cognitive performance, health symptoms and perceived indoor environment quality. <i>Building and Environment</i>, 245, 110967. <a href="https://discovery.ucl.ac.uk/id/eprint/10180048/1/1-s2.0-S0360132323009940-main.pdf" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>ASHRAE. Technical FAQ 35: What is the allowable level of carbon dioxide in an occupied space? <a href="https://www.ashrae.org/File%20Library/Technical%20Resources/Technical%20FAQs/TC-04.03-FAQ-35.pdf" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>Berkeley Lab (2012). Elevated indoor carbon dioxide impairs decision-making performance. <a href="https://newscenter.lbl.gov/2012/10/17/elevated-indoor-carbon-dioxide-impairs-decision-making-performance/" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>Organización Mundial de la Salud (2021). WHO global air quality guidelines: particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide. <a href="https://www.who.int/publications/i/item/9789240034228" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>EPA (2024). Final updates to the Air Quality Index (AQI) for particulate matter: fact sheet. <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>EPA. A brief guide to mold, moisture and your home. <a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">Abrir ↗</a></li>
+   <li>EPA. Volatile organic compounds’ impact on indoor air quality. <a href="https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality" target="_blank" rel="noopener">Abrir ↗</a></li>
+  </ol></details>
+ </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="lbx">Cerrar ✕</button><figure><img id="lbimg" alt=""><p id="lbcap"></p></figure></div>
+
+<footer><div class="wrap">
+ <span>NIMBO · Gómez Bravo López Sofía, Grande Montalvo Michel, Velázquez Anaya Frida · Proyecto de Ingeniería 1</span>
+ <span><a href="bitacora.html">Bitácora</a> · <a href="descargas/NIMBO_completo.zip" download>Proyecto completo (ZIP)</a> · <a href="descargas/NIMBO_carcasa.zip" download>Modelos 3D (ZIP)</a></span>
+ <span>Desarrollado con apoyo de Claude (Anthropic); el chat de NIMBO usa Gemini (Google).</span>
+</div></footer>
+
+<script>
+{
+/* ---------- caras de NIMBO (pantalla de 320 × 240) ---------- */
+const L = "#D4F05A", M = "#E9E9D9", C = "#F26B45", T = "#8ECBC0", N = "#05070A";
+const boca = (col, ys) => `<g fill="${col}">${ys.map((y,i) => `<rect x="${143+i*10}" y="${y[0]}" width="7" height="${y[1]}"/>`).join("")}</g>`;
+const plana = col => boca(col, [[168,6],[168,6],[168,6],[168,6],[168,6]]);
+const ojo = (cx, cy, rx, ry, col) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}"/>`;
+const arco = (x, col) => `<path d="M${x-27},${116} A27,30 0 0 1 ${x+27},${116} A30,15 0 0 0 ${x-27},${116} Z" fill="${col}"/>`;
+const ESTADOS = [
+ {id:"feliz", n:"Feliz", col:L, co2:"< 650 ppm", pm:"< 9 µg/m³", que:"El aire está muy bien.",
+  svg:arco(92,L)+arco(228,L)+boca(T,[[158,6],[162,6],[164,6],[162,6],[158,6]])},
+ {id:"tranquilo", n:"Tranquilo", col:L, co2:"650–1000 ppm", pm:"9–15 µg/m³", que:"Está bien; nada que hacer.",
+  svg:ojo(92,112,26,36,L)+ojo(228,112,26,36,L)+plana(T)},
+ {id:"atento", n:"Atento", col:M, co2:"1000–1500 ppm", pm:"15–35 µg/m³", que:"El aire empieza a cargarse: buen momento para ventilar.",
+  svg:ojo(92,114,26,34,M)+ojo(228,114,26,34,M)+`<rect x="60" y="70" width="64" height="26" fill="${N}"/><rect x="196" y="70" width="64" height="26" fill="${N}"/>`+plana(T)},
+ {id:"preocupado", n:"Preocupado", col:C, co2:"1500–2000 ppm", pm:"35–55 µg/m³", que:"El aire está cargado: abre una ventana.",
+  svg:ojo(92,114,25,34,C)+ojo(228,114,25,34,C)+`<polygon points="60,70 124,70 124,96 60,112" fill="${N}"/><polygon points="196,70 260,70 260,112 196,96" fill="${N}"/>`+boca(T,[[170,6],[167,6],[166,6],[167,6],[170,6]])},
+ {id:"alerta", n:"Alerta", col:C, co2:"> 2000 ppm", pm:"> 55 µg/m³", que:"Muy cargado, o con mucho polvo o humo.",
+  svg:ojo(92,114,26,34,C)+ojo(228,114,26,34,C)+`<polygon points="60,70 124,70 124,118 60,92" fill="${N}"/><polygon points="196,70 260,70 260,92 196,118" fill="${N}"/>`+boca(C,[[170,6],[166,6],[170,6],[166,6],[170,6]])}
+];
+const pantE = document.getElementById("pantEstado"), selE = document.getElementById("selEstado");
+selE.innerHTML = ESTADOS.map((e,i) => `<button type="button" data-i="${i}" aria-pressed="false"><i style="background:${e.col}"></i>${e.n}</button>`).join("");
+function verEstado(i){
+  const e = ESTADOS[i];
+  pantE.innerHTML = `<rect width="320" height="240" fill="${N}"/>` + e.svg;
+  pantE.setAttribute("aria-label", "Cara " + e.n);
+  document.getElementById("eNombre").textContent = e.n;
+  document.getElementById("eNombre").style.color = e.col;
+  document.getElementById("eQue").textContent = e.que;
+  document.getElementById("eCo2").textContent = e.co2;
+  document.getElementById("ePm").textContent = e.pm;
+  selE.querySelectorAll("button").forEach((b,k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+}
+selE.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { verEstado(+b.dataset.i); autoE = false; } });
+let iE = 0, autoE = true; verEstado(0);
+
+/* reacciones */
+const GESTOS = [
+ {n:"1 toque", d:"Pone atención", dicho:"«¿sí?»", svg:ojo(92,112,25,33,L)+ojo(228,112,25,33,L)+boca(T,[[158,10],[161,7],[158,10]]).replace(/x="(\d+)"/g,(m,x)=>`x="${+x+10}"`)},
+ {n:"2 o 3 toques", d:"Se ríe", dicho:"Cosquillas: se ríe.", svg:arco(92,L)+arco(228,L)+`<g class="risa">${boca(T,[[160,7],[157,11],[155,14],[157,11],[160,7]])}</g>`},
+ {n:"4 toques o más", d:"Se enoja", dicho:"«¡YA!»: los ojos conservan el color del aire.", svg:`<defs><clipPath id="cL"><polygon points="50,88 124,128 124,170 50,170"/></clipPath><clipPath id="cR"><polygon points="196,128 270,88 270,170 196,170"/></clipPath></defs><ellipse cx="88" cy="122" rx="28" ry="28" fill="${L}" clip-path="url(#cL)"/><ellipse cx="232" cy="122" rx="28" ry="28" fill="${L}" clip-path="url(#cR)"/>`+boca(C,[[168,7],[163,7],[168,7],[163,7],[168,7]])},
+ {n:"Botón A", d:"Caricia", dicho:"Cierra los ojitos, contento.", svg:arco(92,L)+arco(228,L)+boca(T,[[156,7],[161,7],[163,7],[161,7],[156,7]])},
+ {n:"Hablarle", d:"La boca sigue tu voz", dicho:"Solo mide el volumen: no graba nada.", svg:ojo(92,110,26,35,L)+ojo(228,110,26,35,L)+`<g fill="${T}" class="habla">${[0,1,2,3,4].map(i=>`<rect x="${143+i*10}" y="150" width="7" height="18" style="animation-delay:${i*.12}s"/>`).join("")}</g>`},
+ {n:"Acostarlo", d:"Bosteza y se duerme", dicho:"Al levantarlo, despierta y saluda.", svg:`<path d="M66,128 H118 A26,26 0 0 1 66,128 Z" fill="${L}"/><path d="M202,128 H254 A26,26 0 0 1 202,128 Z" fill="${L}"/>`+`<g fill="${T}"><rect x="151" y="162" width="7" height="12"/><rect x="161" y="162" width="7" height="12"/><rect x="171" y="162" width="7" height="12"/></g><g fill="${T}" class="zz"><text x="250" y="70" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22">z</text><text x="268" y="52" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16">z</text></g>`}
+];
+const pantG = document.getElementById("pantGesto"), selG = document.getElementById("selGesto");
+selG.innerHTML = GESTOS.map((g,i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${g.n}</b><span>${g.d}</span><em>probar</em></button>`).join("");
+const estilo = `<style>.habla rect{transform-box:fill-box;transform-origin:50% 100%;animation:hb .9s infinite ease-in-out}@keyframes hb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}.risa{transform-box:fill-box;transform-origin:50% 50%;animation:rs .33s infinite}@keyframes rs{50%{transform:translateY(-3px)}}.zz{animation:zz 2.4s infinite}@keyframes zz{0%{opacity:0;transform:translateY(6px)}40%,70%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.habla rect,.risa,.zz{animation:none}}</style>`;
+function verGesto(i){
+  const g = GESTOS[i];
+  pantG.innerHTML = estilo + `<rect width="320" height="240" fill="${N}"/>` + g.svg;
+  pantG.setAttribute("aria-label", g.n + ": " + g.d);
+  document.getElementById("gDicho").textContent = g.n + " → " + g.dicho;
+  selG.querySelectorAll("button").forEach((b,k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+}
+selG.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) verGesto(+b.dataset.i); });
+verGesto(1);
+
+/* recorrido automático de estados mientras nadie elige uno */
+const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reducir) setInterval(() => { if (autoE && document.visibilityState === "visible") { iE = (iE + 1) % ESTADOS.length; verEstado(iE); } }, 3200);
+
+/* ---------- escala de CO₂ ---------- */
+const MIN = 400, MAX = 2600, pct = v => ((v - MIN) / (MAX - MIN) * 100);
+const TRAMOS = [[400,650,L],[650,1000,"#E5F2A6"],[1000,1500,M],[1500,2000,"#F6A88F"],[2000,2600,C]];
+document.getElementById("barraco2").innerHTML = TRAMOS.map(([a,b,c]) => `<i style="width:${pct(b)-pct(a)}%;background:${c}"></i>`).join("");
+const MARCAS = [
+ [425,"425","aire exterior",""],
+ [1000,"1000","referencia de buena ventilación","alto"],
+ [1300,"> 1000","frecuente en salones de clase",""],
+ [2500,"2500","nivel más alto del estudio de 2012","alto"]
+];
+document.getElementById("marcas").innerHTML = MARCAS.map(([v,t,d,c]) => `<div class="mk ${c}" style="left:${Math.min(pct(v),92)}%"><b>${t}</b><span>${d}</span></div>`).join("");
+
+/* ---------- visor 3D de la carcasa ---------- */
+const cv = document.getElementById("lienzo"), ctx = cv.getContext("2d"), vmsg = document.getElementById("vmsg"), visor = document.getElementById("visor");
+const cache = {}; let tri = null, yaw = -0.55, pitch = 0.32, drag = null, auto = true;
+const NOMBRE = {ENSAMBLE:"Armado: frente, trasero y botones", FRENTE:"Frente: sostiene el Wio y los sensores", TRASERO:"Trasero: la cubierta, con rejillas", BOTONES:"Botones A, B, C y tapa del joystick"};
+function parse(m){
+  const bin = atob(m.b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const q = new Int16Array(u8.buffer), v = new Float32Array(q.length);
+  for (let i = 0; i < q.length; i++) v[i] = q[i] / m.escala;
+  return {v, n: m.n, k: m.k ?? m.n};
+}
+async function cargar(f){
+  vmsg.textContent = "Cargando modelo…";
+  try {
+    if (!cache[f]) cache[f] = parse(await (await fetch("modelo/" + f + ".json")).json());
+    tri = cache[f]; if (f === "BOTONES") tri.k = 0;
+    vmsg.textContent = NOMBRE[f] + " · arrástralo para girarlo";
+  } catch (e) { tri = null; vmsg.textContent = "Los STL están en carcasa/final/ del paquete."; }
+}
+function dibujar(){
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (cv.width !== W*dpr || cv.height !== H*dpr) { cv.width = W*dpr; cv.height = H*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  if (!tri) return;
+  const {v, n, k: nk} = tri, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), s = Math.min(W,H)*0.8;
+  const P = new Float32Array(v.length), caras = [];
+  for (let i = 0; i < v.length; i += 3) {
+    const x = v[i], y = v[i+1], z = v[i+2], xr = x*cy - y*sy, yr = x*sy + y*cy;
+    P[i] = W/2 + xr*s; P[i+1] = H/2 - (yr*sp + z*cp)*s; P[i+2] = -yr*cp + z*sp;
+  }
+  const Lz = [0.35,0.6,0.72];
+  for (let t = 0; t < n; t++) {
+    const o = t*9, ax = P[o+3]-P[o], ay = P[o+4]-P[o+1], bx = P[o+6]-P[o], by = P[o+7]-P[o+1];
+    if (ax*by - ay*bx >= 0) continue;
+    const ux = v[o+3]-v[o], uy = v[o+4]-v[o+1], uz = v[o+5]-v[o+2], wx = v[o+6]-v[o], wy = v[o+7]-v[o+1], wz = v[o+8]-v[o+2];
+    let nx = uy*wz - uz*wy, ny = uz*wx - ux*wz, nz = ux*wy - uy*wx; const ln = Math.hypot(nx,ny,nz) || 1; nx /= ln; ny /= ln; nz /= ln;
+    const nxr = nx*cy - ny*sy, nyr = nx*sy + ny*cy, sh = Math.max(0, nxr*Lz[0] + (nyr*sp + nz*cp)*Lz[1] + (-nyr*cp + nz*sp)*Lz[2]);
+    caras.push([P[o+2]+P[o+5]+P[o+8], t, 0.32 + 0.68*sh, t >= nk]);
+  }
+  caras.sort((a,b) => a[0]-b[0]);
+  const ROJO = [232,69,44], BLANCO = [244,242,234];
+  for (const [, t, k, boton] of caras) {
+    const o = t*9, c = `rgb(${(boton ? ROJO : BLANCO).map(b => Math.round(b*k)).join(",")})`;
+    ctx.fillStyle = c; ctx.strokeStyle = c; ctx.lineWidth = 0.6;
+    ctx.beginPath(); ctx.moveTo(P[o],P[o+1]); ctx.lineTo(P[o+3],P[o+4]); ctx.lineTo(P[o+6],P[o+7]); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+}
+let visible = false;
+const obsVisor = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); obsVisor.observe(visor);
+function bucle(){ if (visible) { if (auto && !reducir && tri) yaw += 0.006; dibujar(); } requestAnimationFrame(bucle); }
+visor.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; auto = false; visor.setPointerCapture(e.pointerId); });
+visor.addEventListener("pointermove", e => { if (!drag) return; yaw = drag[2] + (e.clientX-drag[0])*0.01; pitch = Math.max(-1.2, Math.min(1.4, drag[3] + (e.clientY-drag[1])*0.008)); });
+visor.addEventListener("pointerup", () => { drag = null; });
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  cargar(b.dataset.f);
+}));
+const REPO = ""; /* enlace del repositorio de GitHub: pegarlo aquí cuando exista */
+if (REPO) { const r = document.getElementById("repo"); r.href = REPO; r.hidden = false; }
+cargar("ENSAMBLE"); requestAnimationFrame(bucle);
+
+/* ---------- navegación para exponer ---------- */
+const secs = ["inicio","problema","idea","comunica","reacciona","compu","funciona","construccion","resultados","sigue","explora"].map(id => document.getElementById(id));
+const dots = [...document.querySelectorAll("nav.dots a")];
+const actual = () => { let i = 0; secs.forEach((s,k) => { if (s.getBoundingClientRect().top <= innerHeight*0.4) i = k; }); return i; };
+let destino = null, soltar = 0;
+const marcar = () => { const i = actual(); dots.forEach((d,k) => d.classList.toggle("on", k === i)); };
+addEventListener("scroll", marcar, {passive:true}); marcar();
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbcap = document.getElementById("lbcap");
+const cerrarLb = () => { lb.classList.remove("on"); lbimg.removeAttribute("src"); };
+document.querySelectorAll(".foto img").forEach(img => img.addEventListener("click", () => {
+  lbimg.src = img.currentSrc || img.src; lbimg.alt = img.alt;
+  const cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
+  lbcap.textContent = cap ? cap.textContent : img.alt;
+  lb.classList.add("on"); document.getElementById("lbx").focus();
+}));
+lb.addEventListener("click", e => { if (e.target !== lbimg) cerrarLb(); });
+function ir(d){
+  const i = destino ?? actual(), n = i + d;
+  if (n < 0 || n >= secs.length) return false;
+  destino = n; secs[n].scrollIntoView();
+  clearTimeout(soltar); soltar = setTimeout(() => { destino = null; }, 900);
+  return true;
+}
+document.getElementById("sig").addEventListener("click", () => ir(1));
+document.getElementById("ant").addEventListener("click", () => ir(-1));
+addEventListener("keydown", e => {
+  if (lb.classList.contains("on")) { if (e.key === "Escape") cerrarLb(); return; }
+  if (e.target.closest && e.target.closest("input,button,summary,textarea")) return;
+  const d = ["ArrowRight","PageDown"].includes(e.key) ? 1 : ["ArrowLeft","PageUp"].includes(e.key) ? -1 : 0;
+  if (d && ir(d)) e.preventDefault();
+});
+}
+/* descargas: en GitHub Pages los ZIP viven en descargas/ y el enlace normal basta.
+   Dentro de Claude, descargas.json dice dónde están y la descarga pasa por claude.use("downloads"). */
+(async () => {
+  let mapa = null;
+  try { const r = await fetch("descargas.json"); if (r.ok) mapa = await r.json(); } catch (e) {}
+  if (!mapa || !window.claude || !window.claude.use) return;
+  const dl = await window.claude.use("downloads");
+  document.querySelectorAll('a[href^="descargas/"]').forEach(a => {
+    const nombre = a.getAttribute("href").split("/").pop(), url = mapa[nombre];
+    if (!url) return;
+    a.removeAttribute("download");
+    a.addEventListener("click", async ev => {
+      ev.preventDefault();
+      if (!dl) { location.href = url; return; }
+      try { const blob = await (await fetch(url)).blob(); await dl.save({filename: nombre, data: blob}); }
+      catch (e) { if (e && e.code !== "declined") { const m = a.querySelector(".m"); if (m) m.textContent = "No se pudo descargar aquí: abre el sitio en el navegador"; } }
+    });
+  });
+})();
+</script>
+</body>
+</html>
