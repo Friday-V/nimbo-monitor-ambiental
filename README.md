@@ -11,7 +11,7 @@ Proyecto de Ingeniería 1 · Gómez Bravo López Sofía · Grande Montalvo Miche
 | Conocer el proyecto | El sitio web: [`docs/index.html`](docs/index.html) |
 | Ver cómo lo desarrollamos, qué probamos y qué decidimos | La bitácora: [`BITACORA.md`](BITACORA.md) |
 | Reproducirlo | Las guías: [`guias/`](guias/) |
-| Revisar las cifras | La ficha de referencia: [`FICHA.md`](FICHA.md), y los datos con sus scripts: [`datos/`](datos/) |
+| Ver los datos técnicos en una página | La ficha técnica: [`FICHA.md`](FICHA.md); los datos y sus scripts, en [`datos/`](datos/) |
 
 ## Qué contiene
 
@@ -29,11 +29,12 @@ Lo **final** es lo que hace falta para reproducir NIMBO. Lo del **historial** so
 | `pc/requirements.txt` | Dependencias de Python | Final |
 | `guias/` | 1 conexiones, 2 firmware, 3 carcasa, 4 programa | Documentación |
 | `BITACORA.md` | Bitácora de desarrollo | Documentación |
-| `FICHA.md` | Fuente única de datos: versiones, umbrales, resultados y su estado (confirmado, parcial o pendiente) | Documentación |
+| `FICHA.md` | Ficha técnica: componentes, cómo decide la cara, funciones y resultados | Documentación |
 | `INVENTARIO.md` | Lista de todos los archivos del paquete, con su tipo y tamaño | Documentación |
 | `datos/` | Registro de uso, eventos de la IA, scripts y resúmenes | Pruebas |
 | `fotos/` | Fotos y capturas, ordenadas por etapa | Documentación |
 | `docs/` | Sitio web (GitHub Pages) | Sitio |
+| `actividades_de_clase/` | Actividades de la materia que no forman parte de NIMBO (escaneo 3D y práctica con XIAO) | Otras |
 
 **Versión final.** El firmware final es la **4.6**: la 4.5 (cara de dormido nueva) con los botones reasignados (B = siguiente pantalla; C o B mantenido 1 s = silenciar), el silencio desde la página web y el aviso de sensor de CO₂ trabado. El SCD30 se alimenta a **5 V** desde el 30 de noviembre (antes 3.3 V, el mínimo de su rango). La **4.4** es la última versión con registro de uso real.
 
@@ -57,7 +58,7 @@ python3 pc/nimbo_ia.py            # en Mac también: doble clic en pc/Iniciar NI
 
 ## Resultados principales
 
-Todas las cifras salen de [`datos/`](datos/) o de la [bitácora](BITACORA.md); qué mide cada una y su alcance está en la [ficha](FICHA.md).
+Todas las cifras salen de [`datos/`](datos/) o de la [bitácora](BITACORA.md); el resumen técnico está en la [ficha](FICHA.md).
 
 | Qué | Resultado |
 |---|---|
@@ -86,7 +87,7 @@ NIMBO es un prototipo de monitoreo y comunicación ambiental, no un instrumento 
 
 ## Licencia
 
-El material se puede consultar y descargar, pero el equipo todavía no ha elegido una licencia de reutilización. Hasta entonces, para reutilizar o modificar el código, los modelos o los textos, pide permiso al equipo.
+[MIT](LICENSE): puedes usar, copiar, modificar y compartir el código, los modelos y los textos, siempre que conserves el aviso de copyright y la licencia.
 
 ## Uso de IA
 

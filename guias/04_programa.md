@@ -1,43 +1,30 @@
 # 4. Programa de la computadora
 
-`pc/nimbo_ia.py` lee a NIMBO por USB, guarda cada lectura, sirve una página web local con gráficas y un chat, y usa Gemini para los mensajes de NIMBO. NIMBO funciona sin él; lo que se pierde es la IA, la hora y la página web.
+**Objetivo.** Conectar NIMBO a la computadora para guardar sus lecturas, ver la página web con gráficas y platicar con él. NIMBO funciona sin este paso; el programa agrega el registro largo, la página, la IA y la hora para sus rutinas.
 
-## Preparar
+## Qué necesitas
 
-1. Python 3.
-2. Dependencias:
+- Python 3 y las dependencias: `pip install -r pc/requirements.txt`.
+- Una clave gratuita de Gemini (Google AI Studio). Guárdala en `pc/clave_gemini.txt`, en una sola línea. **Nunca la subas al repositorio**: `.gitignore` ya la excluye.
 
-```bash
-pip install -r pc/requirements.txt
-```
+## Pasos
 
-   `pyserial` es obligatoria; `certifi` es opcional y evita el error `CERTIFICATE_VERIFY_FAILED` en algunas Mac.
-3. Clave de Gemini (Google AI Studio, nivel gratuito): crea `pc/clave_gemini.txt` con la clave en una sola línea. **Nunca la subas al repositorio**: `.gitignore` ya la excluye. También sirve la variable de entorno `GEMINI_API_KEY`.
+1. Conecta NIMBO por USB y cierra el Monitor Serie de Arduino.
+2. Arranca el programa con `python3 pc/nimbo_ia.py`. En Mac también puedes hacer doble clic en `pc/Iniciar NIMBO.command`. Si no encuentra el puerto, indícalo: `--puerto COM5` en Windows o `--puerto /dev/cu.usbmodem…` en Mac.
+3. La página se abre sola en `http://localhost:8000`.
 
-## Ejecutar
+## Qué vas a ver
 
-1. Conecta NIMBO por USB y **cierra el Monitor Serie de Arduino** (solo un programa puede usar el puerto).
-2. Arranca el programa:
+- La cara y el estado de NIMBO, sus valores en vivo y gráficas de CO₂ y PM2.5 de 1, 6 y 24 horas, que incluyen el historial de su microSD.
+- Un chat para platicar con NIMBO; sus respuestas también salen en su pantalla.
+- El botón **Silenciar NIMBO**, en el encabezado.
 
-```bash
-python3 pc/nimbo_ia.py                       # busca el puerto solo
-python3 pc/nimbo_ia.py --puerto COM5         # Windows
-python3 pc/nimbo_ia.py --sin-ia              # solo lee datos, para probar el cable
-```
-
-   En Mac también puedes hacer doble clic en `pc/Iniciar NIMBO.command`.
-3. La página se abre en `http://localhost:8000`. En el encabezado, el botón **Silenciar NIMBO** apaga o prende su sonido (útil si el botón C del dispositivo no responde). Si el sensor de CO₂ se traba, la página avisa en el chat que hay que desconectar y volver a conectar NIMBO.
-
-El programa crea junto a él `nimbo_datos.csv` (lecturas) y `nimbo_ia_log.txt` (registro); ninguno se sube al repositorio.
+El programa guarda junto a él `nimbo_datos.csv` (las lecturas) y `nimbo_ia_log.txt` (el registro); ninguno se sube al repositorio.
 
 ## Probar la IA
 
-```bash
-python3 pc/probar_nimbo_ia.py
-```
-
-Es la prueba larga: pone a NIMBO en 10 situaciones (cuarto cerrado de noche, aire bueno, calor, frío, humo, sensores caídos, recién encendido, mensajes raros y cambios de estado) y pide 58 respuestas reales a Gemini: 23 clics del botón, 28 mensajes de chat, 4 avisos de cambio de estado y 3 saludos. Revisa cada respuesta y guarda el reporte en `pc/resultados_prueba.txt`. Tarda unos 7 minutos. Una versión anterior y más corta del script (16 respuestas) no se conservó.
+`python3 pc/probar_nimbo_ia.py` pone a NIMBO en 10 situaciones y pide 58 respuestas reales a Gemini (clics del botón, mensajes de chat, avisos y saludos). Revisa cada una y guarda el reporte en `pc/resultados_prueba.txt`. Tarda unos 7 minutos.
 
 ## Analizar los datos
 
-Los scripts de `datos/` recalculan las cifras de la documentación con la biblioteca estándar de Python. Ver [`datos/README.md`](../datos/README.md).
+Los scripts de `datos/` recalculan las cifras de la documentación. Ver [`datos/README.md`](../datos/README.md).

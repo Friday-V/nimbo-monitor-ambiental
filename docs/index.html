@@ -72,8 +72,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .equipo{margin-top:30px;font-size:14.5px;color:var(--tenue);line-height:1.7}
 .equipo b{color:var(--marfil);font-weight:500}
 .hfoto{position:relative;max-width:480px;justify-self:center;width:100%}
-.hfoto .foto{aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:1px solid #233029}
-.hfoto .foto img{object-position:50% 45%}
+.hero-nimbo{width:min(440px,82vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chips span{font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:99px;border:1.5px solid}
 .pista{margin-top:26px;font-size:13px;color:var(--tenue)}
@@ -231,8 +230,9 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .cifra .num{font-size:clamp(40px,4.6vw,62px);color:var(--tinta)}
 .cifra .num small{font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--gris)}
 .cifra span{font-size:14.5px;color:#3B4740;line-height:1.4}
-.logros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
-@media(max-width:1000px){.logros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:1100px){.logros{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.logros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.logros{grid-template-columns:minmax(0,1fr)}}
 .logro{display:grid;gap:8px;align-content:start}
 .logro .foto{aspect-ratio:4/3;margin-bottom:6px}
@@ -318,7 +318,26 @@ footer a{color:var(--marfil)}
    <p class="equipo">Prototipo funcional · Proyecto de Ingeniería 1<br><b>Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida</b></p>
    <p class="pista"><kbd>→</kbd> para avanzar</p>
   </div>
-  <figure class="hfoto"><div class="foto"><img src="bitacora/22_nimbo_feliz.jpg" alt="NIMBO terminado: carcasa blanca impresa en 3D, botones rojos y pantalla con ojos lima sonrientes" width="1000" height="1333"></div><figcaption class="cap">El prototipo terminado, con el aire en buen estado.</figcaption></figure>
+  <figure class="hfoto"><svg class="hero-nimbo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 390" role="img" aria-label="NIMBO cambiando de cara: sonrisa, risa, ¡ya! y dormido"><style>.cara{transform-box:view-box;transform-origin:146px 160px;animation:turno 12s infinite}
+.c1{animation-delay:-9s}.c2{animation-delay:-6s}.c3{animation-delay:-3s}
+@keyframes turno{0%{opacity:0;transform:scaleY(.08)}3%,22%{opacity:1;transform:scaleY(1)}25%,100%{opacity:0;transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.cara{animation:none}.c1,.c2,.c3{opacity:0}}</style>
+<ellipse cx="153" cy="366" rx="128" ry="9" fill="#000" opacity=".22"/>
+<path d="M41 71 L53 61 H266 L254 71 Z" fill="#F8F7F1"/>
+<g fill="#F26B45"><rect x="78" y="56" width="26" height="10" rx="4"/><rect x="111" y="56" width="26" height="10" rx="4"/><rect x="144" y="56" width="26" height="10" rx="4"/></g>
+<g fill="#C9502F"><rect x="78" y="62" width="26" height="4" rx="2"/><rect x="111" y="62" width="26" height="4" rx="2"/><rect x="144" y="62" width="26" height="4" rx="2"/></g>
+<path d="M254 72 L266 62 V350 L254 362 Z" fill="#DCD8C8"/>
+<rect x="38" y="70" width="218" height="292" rx="9" fill="#F1EFE6"/>
+<rect x="38" y="356" width="218" height="6" rx="3" fill="#2F3531" opacity=".55"/>
+<rect x="54" y="96" width="186" height="134" rx="7" fill="#0B0F0D"/>
+<rect x="74" y="106" width="144" height="108" rx="2" fill="#05070A"/>
+<g class="cara c0"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="146" width="7" height="7"/><rect x="150" y="151" width="7" height="7"/><rect x="160" y="153" width="7" height="7"/><rect x="170" y="151" width="7" height="7"/><rect x="180" y="146" width="7" height="7"/></g></g></g><g class="cara c1"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="148.5" width="7" height="7"/><rect x="150" y="146.5" width="7" height="11"/><rect x="160" y="145.0" width="7" height="14"/><rect x="170" y="146.5" width="7" height="11"/><rect x="180" y="148.5" width="7" height="7"/></g></g></g><g class="cara c2"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><defs><clipPath id="yaL"><polygon points="40,91 120,138 120,175 40,175"/></clipPath><clipPath id="yaR"><polygon points="200,138 280,91 280,175 200,175"/></clipPath></defs><ellipse cx="87" cy="124" rx="27" ry="27" clip-path="url(#yaL)"/><ellipse cx="233" cy="124" rx="27" ry="27" clip-path="url(#yaR)"/><g fill="#F26B45"><rect x="140" y="160" width="7" height="7"/><rect x="150" y="155" width="7" height="7"/><rect x="160" y="160" width="7" height="7"/><rect x="170" y="155" width="7" height="7"/><rect x="180" y="160" width="7" height="7"/></g></g></g><g class="cara c3"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M68,138 H118 A25,26 0 0 1 68,138 Z"/><path d="M202,138 H252 A25,26 0 0 1 202,138 Z"/><g fill="#8ECBC0"><rect x="146" y="158" width="7" height="14"/><rect x="157" y="158" width="7" height="14"/><rect x="168" y="158" width="7" height="14"/></g></g></g>
+<rect x="66" y="239" width="24" height="7" rx="3.5" fill="none" stroke="#C9C4B2" stroke-width="2"/>
+<circle cx="174" cy="243" r="1.8" fill="#C9C4B2"/>
+<g fill="#C9C4B2"><circle cx="60.0" cy="312.0" r="2.1"/><circle cx="68.5" cy="312.0" r="2.1"/><circle cx="77.0" cy="312.0" r="2.1"/><circle cx="85.5" cy="312.0" r="2.1"/><circle cx="94.0" cy="312.0" r="2.1"/><circle cx="60.0" cy="320.5" r="2.1"/><circle cx="68.5" cy="320.5" r="2.1"/><circle cx="77.0" cy="320.5" r="2.1"/><circle cx="85.5" cy="320.5" r="2.1"/><circle cx="94.0" cy="320.5" r="2.1"/><circle cx="60.0" cy="329.0" r="2.1"/><circle cx="68.5" cy="329.0" r="2.1"/><circle cx="77.0" cy="329.0" r="2.1"/><circle cx="85.5" cy="329.0" r="2.1"/><circle cx="94.0" cy="329.0" r="2.1"/><circle cx="60.0" cy="337.5" r="2.1"/><circle cx="68.5" cy="337.5" r="2.1"/><circle cx="77.0" cy="337.5" r="2.1"/><circle cx="85.5" cy="337.5" r="2.1"/><circle cx="94.0" cy="337.5" r="2.1"/><circle cx="112.0" cy="325.0" r="2.1"/><circle cx="120.5" cy="325.0" r="2.1"/><circle cx="129.0" cy="325.0" r="2.1"/><circle cx="137.5" cy="325.0" r="2.1"/><circle cx="146.0" cy="325.0" r="2.1"/><circle cx="154.5" cy="325.0" r="2.1"/><circle cx="120.5" cy="333.0" r="2.1"/><circle cx="129.0" cy="333.0" r="2.1"/><circle cx="137.5" cy="333.0" r="2.1"/><circle cx="146.0" cy="333.0" r="2.1"/><circle cx="180.0" cy="272.0" r="2.1"/><circle cx="188.6" cy="272.0" r="2.1"/><circle cx="197.2" cy="272.0" r="2.1"/><circle cx="205.8" cy="272.0" r="2.1"/><circle cx="214.4" cy="272.0" r="2.1"/><circle cx="223.0" cy="272.0" r="2.1"/><circle cx="180.0" cy="280.6" r="2.1"/><circle cx="188.6" cy="280.6" r="2.1"/><circle cx="197.2" cy="280.6" r="2.1"/><circle cx="205.8" cy="280.6" r="2.1"/><circle cx="214.4" cy="280.6" r="2.1"/><circle cx="223.0" cy="280.6" r="2.1"/><circle cx="180.0" cy="289.2" r="2.1"/><circle cx="188.6" cy="289.2" r="2.1"/><circle cx="197.2" cy="289.2" r="2.1"/><circle cx="205.8" cy="289.2" r="2.1"/><circle cx="214.4" cy="289.2" r="2.1"/><circle cx="223.0" cy="289.2" r="2.1"/><circle cx="180.0" cy="297.8" r="2.1"/><circle cx="188.6" cy="297.8" r="2.1"/><circle cx="197.2" cy="297.8" r="2.1"/><circle cx="205.8" cy="297.8" r="2.1"/><circle cx="214.4" cy="297.8" r="2.1"/><circle cx="223.0" cy="297.8" r="2.1"/><circle cx="180.0" cy="306.4" r="2.1"/><circle cx="188.6" cy="306.4" r="2.1"/><circle cx="197.2" cy="306.4" r="2.1"/><circle cx="205.8" cy="306.4" r="2.1"/><circle cx="214.4" cy="306.4" r="2.1"/><circle cx="223.0" cy="306.4" r="2.1"/><circle cx="180.0" cy="315.0" r="2.1"/><circle cx="188.6" cy="315.0" r="2.1"/><circle cx="197.2" cy="315.0" r="2.1"/><circle cx="205.8" cy="315.0" r="2.1"/><circle cx="214.4" cy="315.0" r="2.1"/><circle cx="223.0" cy="315.0" r="2.1"/><circle cx="180.0" cy="323.6" r="2.1"/><circle cx="188.6" cy="323.6" r="2.1"/><circle cx="197.2" cy="323.6" r="2.1"/><circle cx="205.8" cy="323.6" r="2.1"/><circle cx="214.4" cy="323.6" r="2.1"/><circle cx="223.0" cy="323.6" r="2.1"/><circle cx="180.0" cy="332.2" r="2.1"/><circle cx="188.6" cy="332.2" r="2.1"/><circle cx="197.2" cy="332.2" r="2.1"/><circle cx="205.8" cy="332.2" r="2.1"/><circle cx="214.4" cy="332.2" r="2.1"/><circle cx="223.0" cy="332.2" r="2.1"/></g>
+<circle cx="214" cy="244" r="20" fill="#C9502F"/><circle cx="214" cy="241" r="19" fill="#F26B45"/>
+<ellipse cx="208" cy="234" rx="7" ry="4" fill="#fff" opacity=".18"/>
+</svg></figure>
  </div>
 </section>
 
@@ -368,26 +387,7 @@ footer a{color:var(--marfil)}
     </ul>
    </div>
    <div class="dosfotos">
-    <figure><div class="foto ilusf"><svg class="ilus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 390" role="img" aria-label="NIMBO cambiando de cara: sonrisa, risa, ¡ya! y dormido"><style>.cara{transform-box:view-box;transform-origin:146px 160px;animation:turno 12s infinite}
-.c1{animation-delay:-9s}.c2{animation-delay:-6s}.c3{animation-delay:-3s}
-@keyframes turno{0%{opacity:0;transform:scaleY(.08)}3%,22%{opacity:1;transform:scaleY(1)}25%,100%{opacity:0;transform:scaleY(.08)}}
-@media (prefers-reduced-motion:reduce){.cara{animation:none}.c1,.c2,.c3{opacity:0}}</style>
-<ellipse cx="153" cy="366" rx="128" ry="9" fill="#000" opacity=".22"/>
-<path d="M41 71 L53 61 H266 L254 71 Z" fill="#F8F7F1"/>
-<g fill="#F26B45"><rect x="78" y="56" width="26" height="10" rx="4"/><rect x="111" y="56" width="26" height="10" rx="4"/><rect x="144" y="56" width="26" height="10" rx="4"/></g>
-<g fill="#C9502F"><rect x="78" y="62" width="26" height="4" rx="2"/><rect x="111" y="62" width="26" height="4" rx="2"/><rect x="144" y="62" width="26" height="4" rx="2"/></g>
-<path d="M254 72 L266 62 V350 L254 362 Z" fill="#DCD8C8"/>
-<rect x="38" y="70" width="218" height="292" rx="9" fill="#F1EFE6"/>
-<rect x="38" y="356" width="218" height="6" rx="3" fill="#2F3531" opacity=".55"/>
-<rect x="54" y="96" width="186" height="134" rx="7" fill="#0B0F0D"/>
-<rect x="74" y="106" width="144" height="108" rx="2" fill="#05070A"/>
-<g class="cara c0"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="146" width="7" height="7"/><rect x="150" y="151" width="7" height="7"/><rect x="160" y="153" width="7" height="7"/><rect x="170" y="151" width="7" height="7"/><rect x="180" y="146" width="7" height="7"/></g></g></g><g class="cara c1"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M58,113 A27,30 0 0 1 112,113 A30,15 0 0 0 58,113 Z"/><path d="M208,113 A27,30 0 0 1 262,113 A30,15 0 0 0 208,113 Z"/><g fill="#8ECBC0"><rect x="140" y="148.5" width="7" height="7"/><rect x="150" y="146.5" width="7" height="11"/><rect x="160" y="145.0" width="7" height="14"/><rect x="170" y="146.5" width="7" height="11"/><rect x="180" y="148.5" width="7" height="7"/></g></g></g><g class="cara c2"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><defs><clipPath id="yaL"><polygon points="40,91 120,138 120,175 40,175"/></clipPath><clipPath id="yaR"><polygon points="200,138 280,91 280,175 200,175"/></clipPath></defs><ellipse cx="87" cy="124" rx="27" ry="27" clip-path="url(#yaL)"/><ellipse cx="233" cy="124" rx="27" ry="27" clip-path="url(#yaR)"/><g fill="#F26B45"><rect x="140" y="160" width="7" height="7"/><rect x="150" y="155" width="7" height="7"/><rect x="160" y="160" width="7" height="7"/><rect x="170" y="155" width="7" height="7"/><rect x="180" y="160" width="7" height="7"/></g></g></g><g class="cara c3"><g transform="translate(47 81) scale(.62)" fill="#D4F05A"><path d="M68,138 H118 A25,26 0 0 1 68,138 Z"/><path d="M202,138 H252 A25,26 0 0 1 202,138 Z"/><g fill="#8ECBC0"><rect x="146" y="158" width="7" height="14"/><rect x="157" y="158" width="7" height="14"/><rect x="168" y="158" width="7" height="14"/></g></g></g>
-<rect x="66" y="239" width="24" height="7" rx="3.5" fill="none" stroke="#C9C4B2" stroke-width="2"/>
-<circle cx="174" cy="243" r="1.8" fill="#C9C4B2"/>
-<g fill="#C9C4B2"><circle cx="60.0" cy="312.0" r="2.1"/><circle cx="68.5" cy="312.0" r="2.1"/><circle cx="77.0" cy="312.0" r="2.1"/><circle cx="85.5" cy="312.0" r="2.1"/><circle cx="94.0" cy="312.0" r="2.1"/><circle cx="60.0" cy="320.5" r="2.1"/><circle cx="68.5" cy="320.5" r="2.1"/><circle cx="77.0" cy="320.5" r="2.1"/><circle cx="85.5" cy="320.5" r="2.1"/><circle cx="94.0" cy="320.5" r="2.1"/><circle cx="60.0" cy="329.0" r="2.1"/><circle cx="68.5" cy="329.0" r="2.1"/><circle cx="77.0" cy="329.0" r="2.1"/><circle cx="85.5" cy="329.0" r="2.1"/><circle cx="94.0" cy="329.0" r="2.1"/><circle cx="60.0" cy="337.5" r="2.1"/><circle cx="68.5" cy="337.5" r="2.1"/><circle cx="77.0" cy="337.5" r="2.1"/><circle cx="85.5" cy="337.5" r="2.1"/><circle cx="94.0" cy="337.5" r="2.1"/><circle cx="112.0" cy="325.0" r="2.1"/><circle cx="120.5" cy="325.0" r="2.1"/><circle cx="129.0" cy="325.0" r="2.1"/><circle cx="137.5" cy="325.0" r="2.1"/><circle cx="146.0" cy="325.0" r="2.1"/><circle cx="154.5" cy="325.0" r="2.1"/><circle cx="120.5" cy="333.0" r="2.1"/><circle cx="129.0" cy="333.0" r="2.1"/><circle cx="137.5" cy="333.0" r="2.1"/><circle cx="146.0" cy="333.0" r="2.1"/><circle cx="180.0" cy="272.0" r="2.1"/><circle cx="188.6" cy="272.0" r="2.1"/><circle cx="197.2" cy="272.0" r="2.1"/><circle cx="205.8" cy="272.0" r="2.1"/><circle cx="214.4" cy="272.0" r="2.1"/><circle cx="223.0" cy="272.0" r="2.1"/><circle cx="180.0" cy="280.6" r="2.1"/><circle cx="188.6" cy="280.6" r="2.1"/><circle cx="197.2" cy="280.6" r="2.1"/><circle cx="205.8" cy="280.6" r="2.1"/><circle cx="214.4" cy="280.6" r="2.1"/><circle cx="223.0" cy="280.6" r="2.1"/><circle cx="180.0" cy="289.2" r="2.1"/><circle cx="188.6" cy="289.2" r="2.1"/><circle cx="197.2" cy="289.2" r="2.1"/><circle cx="205.8" cy="289.2" r="2.1"/><circle cx="214.4" cy="289.2" r="2.1"/><circle cx="223.0" cy="289.2" r="2.1"/><circle cx="180.0" cy="297.8" r="2.1"/><circle cx="188.6" cy="297.8" r="2.1"/><circle cx="197.2" cy="297.8" r="2.1"/><circle cx="205.8" cy="297.8" r="2.1"/><circle cx="214.4" cy="297.8" r="2.1"/><circle cx="223.0" cy="297.8" r="2.1"/><circle cx="180.0" cy="306.4" r="2.1"/><circle cx="188.6" cy="306.4" r="2.1"/><circle cx="197.2" cy="306.4" r="2.1"/><circle cx="205.8" cy="306.4" r="2.1"/><circle cx="214.4" cy="306.4" r="2.1"/><circle cx="223.0" cy="306.4" r="2.1"/><circle cx="180.0" cy="315.0" r="2.1"/><circle cx="188.6" cy="315.0" r="2.1"/><circle cx="197.2" cy="315.0" r="2.1"/><circle cx="205.8" cy="315.0" r="2.1"/><circle cx="214.4" cy="315.0" r="2.1"/><circle cx="223.0" cy="315.0" r="2.1"/><circle cx="180.0" cy="323.6" r="2.1"/><circle cx="188.6" cy="323.6" r="2.1"/><circle cx="197.2" cy="323.6" r="2.1"/><circle cx="205.8" cy="323.6" r="2.1"/><circle cx="214.4" cy="323.6" r="2.1"/><circle cx="223.0" cy="323.6" r="2.1"/><circle cx="180.0" cy="332.2" r="2.1"/><circle cx="188.6" cy="332.2" r="2.1"/><circle cx="197.2" cy="332.2" r="2.1"/><circle cx="205.8" cy="332.2" r="2.1"/><circle cx="214.4" cy="332.2" r="2.1"/><circle cx="223.0" cy="332.2" r="2.1"/></g>
-<circle cx="214" cy="244" r="20" fill="#C9502F"/><circle cx="214" cy="241" r="19" fill="#F26B45"/>
-<ellipse cx="208" cy="234" rx="7" ry="4" fill="#fff" opacity=".18"/>
-</svg></div><figcaption class="cap">Sonrisa, risa, «¡YA!» y dormido: sus caras cambian solas.</figcaption></figure>
+    <figure><div class="foto"><img src="bitacora/22_nimbo_feliz.jpg" alt="NIMBO terminado, con ojos lima sonrientes" width="1000" height="1333" loading="lazy"></div><figcaption class="cap">Feliz: el aire está muy bien.</figcaption></figure>
     <figure><div class="foto"><img src="bitacora/23_nimbo_enojado.jpg" alt="NIMBO enojado después de varios toques" width="1000" height="1333" loading="lazy"></div><figcaption class="cap">«¡YA!»: después de 4 toques.</figcaption></figure>
    </div>
   </div>
@@ -508,11 +508,7 @@ footer a{color:var(--marfil)}
      <li><b>La hora</b> para sus rutinas</li>
     </ul></div>
   </div>
-  <div class="nota5">
-   <span class="num">5 V</span>
-   <p><b>El sensor de CO₂ pasó de 3.3 V a 5 V.</b> Su rango es de 3.3 a 5.5 V y a 3.3 V trabajaba en el mínimo, con picos de consumo al medir. Al alimentarlo a 5 V dejaron de aparecer las fallas de comunicación que veíamos en las pruebas; sus líneas I²C siguen a 3 V, así que el bus del Wio no cambió.</p>
-  </div>
-  <p class="peq" style="margin-top:16px">Sin computadora, NIMBO sigue midiendo, mostrando su cara y guardando su historial.</p>
+  
  </div>
 </section>
 
@@ -566,21 +562,9 @@ footer a{color:var(--marfil)}
    <article class="logro"><div class="foto" style="background:#000"><img src="bitacora/caras_39.jpg" alt="Expresiones de NIMBO en su pantalla" width="990" height="1110" loading="lazy" style="object-position:50% 0"></div><span class="ok">Comunica</span><h3>El aire de un vistazo</h3><p>Cinco expresiones y tres colores que cambian solos con las lecturas, con las cifras y las gráficas en sus pantallas DATOS e HISTÓRICO.</p></article>
    <article class="logro"><div class="foto"><img src="media/nimbo_ya.jpg" alt="NIMBO enojado después de cuatro toques" width="700" height="933" loading="lazy"></div><span class="ok">Responde</span><h3>Una mascota que reacciona</h3><p>Toques, voz e inclinación comprobados con una prueba guiada dentro de la carcasa cerrada; saludo de la mañana y baile al ventilar, verificados.</p></article>
    <article class="logro"><div class="foto" style="background:#0B0F0D"><img src="media/web_panel.jpg" alt="Página web de NIMBO con gráficas y chat" width="1200" height="887" loading="lazy"></div><span class="ok">Registra y conversa</span><h3>Datos e IA en la computadora</h3><p>Historial propio en la microSD y, por USB, registro, página web con gráficas y chat con lecturas reales.</p></article>
+   <article class="logro"><div class="foto"><img src="bitacora/21_prueba_guiada_ajustada.jpg" alt="Pantalla de la prueba guiada: voz, susto, toques e inclinación correctos" width="1000" height="1333" loading="lazy" style="object-position:50% 40%"></div><span class="ok">Escucha</span><h3>Aprendió a distinguir tu voz</h3><p>Con la carcasa cerrada el micrófono se atenuaba; con una prueba guiada en su pantalla ajustamos la voz al ruido del lugar: silencio 421, voz 1214.</p></article>
   </div>
-  <div class="voz">
-   <div>
-    <h3 style="font-size:clamp(22px,2.2vw,28px)">Aprendió a distinguir tu voz</h3>
-    <p class="lead" style="font-size:16.5px">Con NIMBO ya cerrado, la carcasa atenuaba el micrófono. Programamos una prueba guiada en su pantalla y con sus mediciones hicimos que la voz se detecte en relación con el ruido del lugar.</p>
-    <div class="vbarras" role="img" aria-label="Nivel del micrófono en la prueba guiada: silencio 421, voz 1214, palmada 2138; umbral de voz 813">
-     <div class="vb"><span>Silencio</span><div class="t"><i style="width:14.1%;background:#C7D5CB"></i><span class="umb" style="left:27.1%"></span></div><b>421</b></div>
-     <div class="vb"><span>Voz</span><div class="t"><i style="width:40.5%;background:var(--turq)"></i><span class="umb" style="left:27.1%"></span></div><b>1214</b></div>
-     <div class="vb"><span>Palmada</span><div class="t"><i style="width:71.3%;background:var(--coral)"></i><span class="umb" style="left:27.1%"></span></div><b>2138</b></div>
-    </div>
-    <p class="vley"><i></i>umbral de voz (813): todo lo que lo rebasa, NIMBO lo escucha</p>
    </div>
-   <figure><div class="foto"><img src="bitacora/21_prueba_guiada_ajustada.jpg" alt="Pantalla de la prueba guiada: voz, susto, toques e inclinación correctos" width="1000" height="1333" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Prueba guiada en el dispositivo: voz, susto, toques e inclinación correctos.</figcaption></figure>
-  </div>
- </div>
 </section>
 
 <!-- ALCANCE -->
@@ -624,9 +608,9 @@ footer a{color:var(--marfil)}
      <li><b>guias/</b><span>Conexiones, firmware, carcasa y programa, paso a paso</span><i>guías</i></li>
      <li><b>datos/</b><span>Registro de uso, eventos de la IA y los scripts que calculan cada cifra</span><i>pruebas</i></li>
      <li><b>firmware/historial/ · carcasa/historial/</b><span>Versiones anteriores, para ver la evolución</span><i>historial</i></li>
-     <li><b>FICHA.md · BITACORA.md · README.md</b><span>Datos de referencia, bitácora y documentación, con fotos por etapa</span><i>docs</i></li>
+     <li><b>FICHA.md · BITACORA.md · README.md · LICENSE</b><span>Datos de referencia, bitácora, documentación y licencia MIT</span><i>docs</i></li>
     </ul>
-    <p class="cap">Sin claves de API: la clave gratuita de Gemini la pone cada quien. Para reutilizar el material, contacta al equipo.</p>
+    <p class="cap">Con licencia MIT: puedes usarlo y modificarlo citando al equipo. Sin claves de API: la clave gratuita de Gemini la pone cada quien.</p>
    </div>
    <div>
     <h3>Reprodúcelo en cuatro pasos</h3>
@@ -793,7 +777,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   cargar(b.dataset.f);
 }));
-const REPO = ""; /* enlace del repositorio de GitHub: pegarlo aquí cuando exista */
+const REPO = "https://github.com/Friday-V/nimbo-monitor-ambiental";
 if (REPO) { const r = document.getElementById("repo"); r.href = REPO; r.hidden = false; }
 cargar("ENSAMBLE"); requestAnimationFrame(bucle);
 

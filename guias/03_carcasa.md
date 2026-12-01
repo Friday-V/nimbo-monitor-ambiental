@@ -1,55 +1,30 @@
 # 3. Carcasa
 
-## Archivos finales (`carcasa/final/`)
+**Objetivo.** Imprimir y armar la carcasa de tres piezas: el frente sostiene el Wio y los sensores, el trasero cierra con rejillas para que circule el aire, y los botones extienden A, B, C y el joystick. Medidas exteriores: 82 × 110 × 60 mm.
 
-| Archivo | Qué es |
-|---|---|
-| `FRENTE.stl` | Chasis: cara frontal, piso y pared interna. Aquí se sujetan el Wio y todos los sensores |
-| `TRASERO.stl` | Cubierta: lados, techo y espalda inclinada, con rejillas para el aire |
-| `BOTONES.stl` | Funda del joystick y empujadores de los botones A, B y C |
-| `nimbo_carcasa_v4.scad` | Modelo paramétrico editable en OpenSCAD, del que salieron los tres STL |
+## Qué necesitas
 
-Los STL ya vienen orientados para imprimir. Medidas exteriores: 82 × 110 × 60 mm.
+- Los archivos de `carcasa/final/`: `FRENTE.stl`, `TRASERO.stl` y `BOTONES.stl`, ya orientados para imprimir, y `nimbo_carcasa_v4.scad`, el modelo editable del que salieron.
+- Una impresora 3D, PLA+ y 4 tornillos M3 × 10.
 
-## Editar el modelo (OpenSCAD)
+## Pasos
 
-1. Abre `nimbo_carcasa_v4.scad` en [OpenSCAD](https://openscad.org).
-2. La variable `pieza` elige qué se muestra: `ensamble`, `explosion`, `frente`, `trasero` o `botones`. Las medidas están al inicio, comentadas.
-3. Para exportar, pon `orientar_para_imprimir = true`, elige la pieza, renderiza (F6) y exporta a STL. Desde la terminal:
+1. **Imprimir.** Usamos una Prusa MK4S con boquilla de 0.4 mm, PrusaSlicer con el perfil 0.20 mm SPEED, relleno de 15 % y soportes solo desde la base. Activa la **balsa** (*raft*): sin ella, nuestras dos primeras piezas se despegaron de la cama. La carcasa va en PLA+ blanco y los botones en PLA+ rojo.
+2. **Montar el Wio.** Colócalo a presión en sus cuatro clips; no lleva tornillos.
+3. **Montar los sensores.** El PMS5003 va acostado en la base; el SCD30 y la placa AHT21/ENS160, contra la pared perforada.
+4. **Acomodar el cableado** y la mini protoboard a un costado.
+5. **Cerrar** con los 4 tornillos y colocar los botones.
+
+## Editar el modelo
+
+Abre `nimbo_carcasa_v4.scad` en [OpenSCAD](https://openscad.org). La variable `pieza` elige qué se muestra (`ensamble`, `explosion`, `frente`, `trasero` o `botones`) y las medidas están comentadas al inicio. Para exportar una pieza, pon `orientar_para_imprimir = true`, renderiza (F6) y exporta a STL. Desde la terminal:
 
 ```bash
-openscad -o FRENTE.stl  -D 'pieza="frente"'  -D orientar_para_imprimir=true nimbo_carcasa_v4.scad
-openscad -o TRASERO.stl -D 'pieza="trasero"' -D orientar_para_imprimir=true nimbo_carcasa_v4.scad
-openscad -o BOTONES.stl -D 'pieza="botones"' -D orientar_para_imprimir=true nimbo_carcasa_v4.scad
+openscad -o FRENTE.stl -D 'pieza="frente"' -D orientar_para_imprimir=true nimbo_carcasa_v4.scad
 ```
-
-## Imprimir
-
-| Parámetro | Valor que usamos |
-|---|---|
-| Impresora | Prusa MK4S, boquilla 0.4 mm |
-| Laminador | PrusaSlicer, perfil 0.20 mm SPEED |
-| Relleno | 15 % |
-| Soportes | Solo desde la base |
-| Balsa (*raft*) | **Sí**: sin ella, las dos primeras piezas se despegaron de la cama |
-| Material | PLA+ blanco para la carcasa y PLA+ rojo para los botones |
-
-## Armar
-
-1. Coloca el Wio Terminal a presión en sus cuatro clips (no lleva tornillos).
-2. Pon el PMS5003 acostado en la base, y el SCD30 y la placa AHT21/ENS160 contra la pared perforada.
-3. Acomoda la mini protoboard y el cableado.
-4. Cierra con 4 tornillos M3 × 10 y coloca los botones.
 
 ## Versiones anteriores
 
-`carcasa/historial/` guarda los modelos v1 a v3:
-
-| Versión | Cambio principal |
-|---|---|
-| v1 | Primera distribución; posiciones de pantalla, joystick y botones provisionales |
-| v2 | Posiciones reales tomadas del modelo oficial del Wio Terminal; funda del joystick, empujadores, micrófono y zumbador en su lugar |
-| v3 | Ventana que deja ver todo el panel, más holgura para el joystick y rejillas del PMS5003 |
-| v4 (final) | Geometría corregida para que el STL saliera sin errores |
+`carcasa/historial/` guarda los modelos v1 a v3. La v2 tomó las posiciones reales del modelo oficial del Wio Terminal, la v3 abrió la ventana para ver todo el panel y la v4, la final, corrigió la geometría para que el STL saliera sin errores.
 
 Siguiente: [4. Programa de la computadora](04_programa.md).

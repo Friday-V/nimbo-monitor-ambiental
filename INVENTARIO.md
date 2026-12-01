@@ -1,14 +1,15 @@
 # Inventario del paquete NIMBO
 
-Generado por `docs/descargas/empaquetar.py`. Lo **final** es lo necesario para reproducir NIMBO; el **historial** son versiones anteriores. No incluye claves de API ni archivos que genera el programa al usarse. El material se puede consultar y descargar, pero todavía no tiene una licencia de reutilización.
+Generado por `docs/descargas/empaquetar.py`. Lo **final** es lo necesario para reproducir NIMBO; el **historial** son versiones anteriores. No incluye claves de API ni archivos que genera el programa al usarse. El material se publica con licencia MIT (`LICENSE`).
 
-109 archivos, sin contar este inventario.
+110 archivos, sin contar este inventario.
 
 | Archivo | Tipo | Qué es | Tamaño |
 |---|---|---|---|
 | `.gitignore` | Documentación | Documentos generales | 0 KB |
 | `BITACORA.md` | Documentación | Documentos generales | 28 KB |
-| `FICHA.md` | Documentación | Documentos generales | 11 KB |
+| `FICHA.md` | Documentación | Documentos generales | 5 KB |
+| `LICENSE` | Documentación | Documentos generales | 1 KB |
 | `README.md` | Documentación | Documentos generales | 7 KB |
 | `carcasa/final/BOTONES.stl` | Final | Carcasa: STL para imprimir y modelo OpenSCAD editable | 105 KB |
 | `carcasa/final/FRENTE.stl` | Final | Carcasa: STL para imprimir y modelo OpenSCAD editable | 658 KB |
@@ -25,7 +26,7 @@ Generado por `docs/descargas/empaquetar.py`. Lo **final** es lo necesario para r
 | `datos/resumen.txt` | Pruebas | Registro de uso, eventos de la IA y scripts | 1 KB |
 | `datos/resumen_ia.txt` | Pruebas | Registro de uso, eventos de la IA y scripts | 1 KB |
 | `docs/bitacora.html` | Sitio | Sitio web del proyecto | 38 KB |
-| `docs/index.html` | Sitio | Sitio web del proyecto | 74 KB |
+| `docs/index.html` | Sitio | Sitio web del proyecto | 73 KB |
 | `docs/bitacora/00_portada.jpg` | Sitio | Sitio web del proyecto | 34 KB |
 | `docs/bitacora/02_sensores_en_la_pieza_trasera.jpg` | Sitio | Sitio web del proyecto | 90 KB |
 | `docs/bitacora/05_adaptador_cable_pms5003.jpg` | Sitio | Sitio web del proyecto | 119 KB |

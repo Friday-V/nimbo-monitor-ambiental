@@ -1,30 +1,33 @@
 # 1. Conexiones
 
-NIMBO usa un Seeed Wio Terminal y cuatro sensores. Tres comparten el bus I²C (dos cables de datos donde cada sensor tiene su propia dirección) y el de partículas usa el puerto serie.
+**Objetivo.** Conectar los cuatro sensores al Wio Terminal. Tres comparten el bus I²C (dos cables de datos, una dirección por sensor) y el de partículas usa el puerto serie.
 
-## Material
+## Qué necesitas
 
-| Pieza | Para qué |
-|---|---|
-| Seeed Wio Terminal | Microcontrolador con pantalla, botones, joystick, acelerómetro, micrófono, zumbador y lector microSD |
-| Sensirion SCD30 | CO₂ por infrarrojo (NDIR) |
-| Plantower PMS5003 | Partículas PM1, PM2.5 y PM10 por láser |
-| Placa AHT21 + ENS160 | Temperatura y humedad (AHT21) y vapores TVOC (ENS160) |
-| Mini protoboard ZY-55 | Regleta: una columna por línea (5 V, GND, 3.3 V, SDA y SCL) |
-| Adaptador SMD to DIP | El conector del PMS5003 es de paso fino y no acepta cables Dupont |
-| Cables Dupont y microSD (opcional, 16 GB) | La microSD guarda ajustes e historial |
+- Seeed Wio Terminal.
+- Sensirion SCD30 (CO₂), Plantower PMS5003 (partículas) y una placa AHT21 + ENS160 (temperatura, humedad y vapores).
+- Una mini protoboard ZY-55 como regleta, con una columna por línea: 5 V, GND, 3.3 V, SDA y SCL.
+- Un adaptador SMD to DIP para el PMS5003, porque su conector es de paso fino y no acepta cables Dupont.
+- Cables Dupont y, si quieres guardar historial, una microSD.
 
-## Pines (conector de 40 pines del Wio Terminal)
+## Pasos
 
-| Pin del Wio Terminal | Conexión |
+1. **Alimentación.** Lleva el 5 V, el GND y el 3.3 V del Wio (pin 1) a sus columnas de la protoboard. Todos los sensores comparten la tierra.
+2. **Sensores a 5 V.** Conecta el PMS5003 (pin 1 a 5 V y pin 2 a GND) y el SCD30. El PMS5003 necesita 5 V para su ventilador; el SCD30 acepta de 3.3 a 5.5 V y a 5 V trabaja con margen.
+3. **Sensores a 3.3 V.** Conecta el AHT21 y el ENS160 a la columna de 3.3 V.
+4. **Bus I²C.** Une los SDA de los tres sensores I²C al pin 3 del Wio y los SCL al pin 5.
+5. **Puerto serie del PMS5003.** Su pin 4 (RX) va al pin 8 del Wio (TXD) y su pin 5 (TX) al pin 10 (RXD).
+
+| Pin del Wio Terminal | Va a |
 |---|---|
 | 1 (3.3 V) | AHT21 y ENS160 |
-| 5 V y GND | PMS5003, pines 1 (5 V) y 2 (GND), y alimentación del SCD30; tierra común para todos |
-| 3 (SDA) y 5 (SCL) | Bus I²C a 50 kHz: SCD30 `0x61`, AHT21 `0x38`, ENS160 `0x53` |
-| 8 (TXD) | PMS5003, pin 4 (RX) |
-| 10 (RXD) | PMS5003, pin 5 (TX) |
+| 5 V y GND | PMS5003 y SCD30; tierra común |
+| 3 (SDA) y 5 (SCL) | SCD30 `0x61`, AHT21 `0x38` y ENS160 `0x53` |
+| 8 (TXD) y 10 (RXD) | PMS5003, pines 4 (RX) y 5 (TX) |
 
-El PMS5003 necesita 5 V para su ventilador. El SCD30 también va a 5 V: acepta de 3.3 a 5.5 V y a 3.3 V quedaba en el mínimo, con picos de consumo al medir; desde que lo alimentamos a 5 V dejaron de aparecer las fallas de comunicación que veíamos en las pruebas. Sus líneas I²C siguen trabajando a 3 V, así que el bus del Wio no cambia. El AHT21 y el ENS160 van a 3.3 V.
+## Cómo saber que funcionó
+
+Con el firmware cargado ([guía 2](02_firmware.md)), la pantalla DATOS muestra las lecturas de los cuatro sensores. El ENS160 tarda cerca de una hora en pasar de «calentando» a dar datos.
 
 ## Fotos
 

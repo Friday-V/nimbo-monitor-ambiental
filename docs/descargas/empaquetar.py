@@ -12,7 +12,7 @@ import os, zipfile, fnmatch
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SALIDA = os.path.dirname(os.path.abspath(__file__))
 FUERA = ["docs/descargas/*.zip", "docs/descargas.json", ".git/*", "*/__pycache__/*", "*.DS_Store", "*clave*.txt",
-         "pc/nimbo_datos.csv", "pc/nimbo_ia_log.txt", "pc/resultados_prueba.txt", "*.pyc", "*~"]
+         "pc/nimbo_datos.csv", "actividades_de_clase/*", "3D/*", "xiao/*", "pc/nimbo_ia_log.txt", "pc/resultados_prueba.txt", "*.pyc", "*~"]
 
 def archivos(prefijos=None):
     for base, dirs, nombres in os.walk(RAIZ):
@@ -54,7 +54,7 @@ def inventario(rels):
     return ("# Inventario del paquete NIMBO\n\n"
             "Generado por `docs/descargas/empaquetar.py`. Lo **final** es lo necesario para reproducir NIMBO; "
             "el **historial** son versiones anteriores. No incluye claves de API ni archivos que genera el programa al usarse. "
-            "El material se puede consultar y descargar, pero todavía no tiene una licencia de reutilización.\n\n"
+            "El material se publica con licencia MIT (`LICENSE`).\n\n"
             f"{len(rels)} archivos, sin contar este inventario.\n\n"
             "| Archivo | Tipo | Qué es | Tamaño |\n|---|---|---|---|\n" + "\n".join(filas) + "\n")
 
