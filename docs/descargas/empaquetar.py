@@ -58,9 +58,7 @@ def inventario(rels):
             f"{len(rels)} archivos, sin contar este inventario.\n\n"
             "| Archivo | Tipo | Qué es | Tamaño |\n|---|---|---|---|\n" + "\n".join(filas) + "\n")
 
-rels = [r for r in archivos() if r != "INVENTARIO.md"]
-open(os.path.join(RAIZ, "INVENTARIO.md"), "w", encoding="utf-8").write(inventario(rels))
-zipear("NIMBO_completo.zip", rels + ["INVENTARIO.md"])
+zipear("NIMBO_completo.zip", list(archivos()))
 zipear("NIMBO_carcasa.zip", list(archivos(["carcasa/", "guias/03_carcasa.md", "fotos/05_modelo_carcasa/render_stl_v4.png"])), {
     "LEEME.md": "# NIMBO: carcasa\n\n"
     "- `carcasa/final/`: FRENTE.stl, TRASERO.stl y BOTONES.stl, ya orientados para imprimir, "

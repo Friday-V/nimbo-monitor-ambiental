@@ -6,7 +6,7 @@ Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida �
 
 NIMBO es un prototipo de monitor de calidad del aire para interiores con forma de mascota de escritorio. Mide CO₂, partículas de polvo, temperatura, humedad y vapores (TVOC), y lo muestra con una cara cuyos ojos cambian de color según qué tan limpio está el aire. Reacciona a toques, a la inclinación y a la voz. Conectado por USB, guarda los datos y los muestra en una página web con gráficas y un chat con IA.
 
-**Cómo leer esta bitácora.** Está organizada por las preguntas que hicieron avanzar el proyecto, no por versión del firmware. Cada sección dice qué buscábamos, qué probamos, qué decidimos y qué resultó. El detalle de cada versión está en [`firmware/historial/LEEME.md`](firmware/historial/LEEME.md); los pasos para reproducir NIMBO, en [`guias/`](guias/); los datos que respaldan las cifras, en [`datos/`](datos/); y el resumen técnico, en la [ficha técnica](FICHA.md).
+**Cómo leer esta bitácora.** Está organizada por las preguntas que hicieron avanzar el proyecto, no por versión del firmware. Cada sección dice qué buscábamos, qué probamos, qué decidimos y qué resultó. El detalle de cada versión está en [`firmware/historial/LEEME.md`](firmware/historial/LEEME.md); los pasos para reproducir NIMBO, en [`guias/`](guias/); los datos que respaldan las cifras, en [`datos/`](datos/).
 
 | Dato | Valor |
 |---|---|
