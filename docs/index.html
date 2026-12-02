@@ -24,7 +24,7 @@ h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;l
 h2{font-size:clamp(32px,4.2vw,52px);max-width:22ch;text-wrap:balance}
 h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
 .band{padding:clamp(56px,7vw,104px) max(5vw,18px);position:relative}
-@media(min-width:960px){.band{min-height:100svh;display:grid;align-content:center}}
+@media(min-width:960px){.band{min-height:100svh;display:grid;align-content:center}#funciona,#sigue{min-height:0}}
 .wrap{max-width:1240px;margin:0 auto;width:100%}
 .osc{background:var(--neg);color:var(--marfil)}
 .cla{background:var(--pla);color:var(--tinta)}
@@ -82,13 +82,13 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .escala{margin-top:40px}
 .barra{position:relative;height:26px;border-radius:99px;display:flex;overflow:hidden}
 .barra i{display:block;height:100%}
-.marcas{position:relative;height:150px;margin-top:4px}
-.mk{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;width:150px;font-size:13.5px;line-height:1.3;color:#3B4740}
+.marcas{position:relative;height:96px;margin-top:4px}
+.mk{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;width:140px;font-size:13.5px;line-height:1.3;color:#3B4740}
 .mk::before{content:"";width:2px;height:16px;background:var(--tinta);margin-bottom:6px}
 .mk b{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--tinta)}
 .mk.alto{top:48px}.mk.alto::before{height:62px}
 .ejes{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gris);margin-top:-2px}
-@media(max-width:760px){.marcas{height:auto;display:grid;gap:10px;margin-top:16px}.mk,.mk.alto{position:static;transform:none;width:auto;justify-items:start;text-align:left;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.mk::before{display:none}}
+@media(max-width:1100px){.marcas{height:auto;display:grid;gap:10px;margin-top:16px}.mk,.mk.alto{position:static;transform:none;width:auto;justify-items:start;text-align:left;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.mk::before{display:none}}
 .estudio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:center}
 @media(max-width:860px){.estudio{grid-template-columns:minmax(0,1fr)}}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -111,7 +111,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .razones b{display:block;font-size:18px;margin-bottom:2px}
 .razones span{font-size:15.5px;color:#3B4740;line-height:1.45}
 .dosfotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dosfotos .foto{aspect-ratio:3/4}
+.dosfotos .foto{aspect-ratio:3/5}
 .ilusf{background:#EDEAE0;display:grid;place-items:center}.ilus{width:82%;height:auto}
 .objetivos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .objetivos li{background:var(--neg);color:var(--marfil);border-radius:14px;padding:16px;font-size:15px;line-height:1.35}
@@ -165,7 +165,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .boton-r{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--rojo);margin-right:8px;vertical-align:-1px}
 
 /* computadora */
-.compu{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,3vw,40px);margin-top:34px;align-items:start}
+.compu{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,3vw,40px);margin-top:34px;align-items:center}
 @media(max-width:900px){.compu{grid-template-columns:minmax(0,1fr)}}
 .compu .foto{border:1px solid var(--borde)}
 .lado{display:grid;gap:18px}
@@ -178,7 +178,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 /* cómo funciona */
 .arq{display:grid;grid-template-columns:minmax(0,1.15fr) 40px minmax(0,1fr) 40px minmax(0,.9fr);gap:10px;margin-top:36px;align-items:stretch}
 @media(max-width:960px){.arq{grid-template-columns:minmax(0,1fr)}}
-.bloque{border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
+.bloque{border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start;height:100%}
 .bloque h3{font-size:19px}
 .bloque .sub{font-size:14px;color:var(--gris);margin-top:-6px}
 .b-sens{background:var(--blanco);border:1px solid var(--linea)}
@@ -212,7 +212,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .taller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:start}
 @media(max-width:900px){.taller{grid-template-columns:minmax(0,1fr)}}
 .tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tira .foto{aspect-ratio:3/4}
+.tira .foto{aspect-ratio:3/4.4}
 .visor{position:relative;border-radius:18px;background:#05070A;height:min(52vh,460px);min-height:300px;touch-action:none;cursor:grab;overflow:hidden;border:1px solid #1F2A24}
 .visor canvas{width:100%;height:100%;display:block}
 .visor .msg{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--tenue)}
@@ -257,8 +257,14 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .lista li{padding:14px 0;border-bottom:1px solid #1F2A24;font-size:15px;line-height:1.45;color:#B9C7BF}
 .lista b{display:block;color:var(--marfil);font-size:17px;font-weight:600;margin-bottom:2px}
 
+.sub3{font-size:17px;color:var(--lima);margin:34px 0 12px}
+.cards{display:grid;gap:12px}.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards li{background:var(--pan);border:1px solid var(--borde);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.45;color:#B9C7BF}
+.cards b{display:block;color:var(--marfil);font-size:17px;margin-bottom:4px}
+@media(max-width:760px){.cards.c2,.cards.c3{grid-template-columns:minmax(0,1fr)}}
 /* explora */
-.links{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:30px}
+.links{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(max-width:1000px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.links{grid-template-columns:minmax(0,1fr)}}
 .lk{display:grid;gap:4px;align-content:start;text-decoration:none;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:20px;transition:transform .15s,border-color .15s}
 .lk:hover,.lk:focus-visible{transform:translateY(-2px);border-color:var(--tinta)}
@@ -280,7 +286,7 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .rep li{counter-increment:r;display:grid;grid-template-columns:36px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--linea);font-size:14.5px;color:#3B4740}
 .rep li::before{content:counter(r);font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--rojo);font-size:19px;grid-row:1/span 2}
 .rep b{color:var(--tinta);font-weight:600;display:block}
-details.refs{margin-top:44px;border:1px solid var(--linea);border-radius:14px;background:var(--blanco)}
+details.refs{margin-top:28px;border:1px solid var(--linea);border-radius:14px;background:var(--blanco)}
 details.refs summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 details.refs summary::-webkit-details-marker{display:none}
 details.refs summary::after{content:"+";font-size:20px;line-height:1}
@@ -532,8 +538,6 @@ footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lim
     <div class="tabs" role="group" aria-label="Pieza del modelo 3D">
      <button type="button" data-f="ENSAMBLE" aria-pressed="true">Armado</button><button type="button" data-f="FRENTE" aria-pressed="false">Frente</button><button type="button" data-f="TRASERO" aria-pressed="false">Trasero</button><button type="button" data-f="BOTONES" aria-pressed="false">Botones</button>
     </div>
-    <div class="medidas"><span><b>110</b>mm de alto</span><span><b>82</b>de ancho</span><span><b>60</b>de fondo</span><span><b>3</b>piezas</span></div>
-    <p class="bajar"><a href="descargas/NIMBO_carcasa.zip" download>Descargar los STL y el modelo OpenSCAD (ZIP, 0.3 MB)</a></p>
    </div>
    <div>
     <div class="tira">
@@ -542,6 +546,8 @@ footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lim
      <figure><div class="foto"><img src="media/primer_armado.jpg" alt="NIMBO armado encendiendo por primera vez" width="700" height="933" loading="lazy"></div><figcaption class="cap">Primer encendido.</figcaption></figure>
     </div>
     <p class="lead" style="font-size:16.5px">El frente sostiene el Wio y los sensores; el trasero cierra con rejillas para que circule el aire y quede espacio para el ventilador del sensor de partículas; los botones rojos extienden A, B, C y el joystick.</p>
+    <div class="medidas"><span><b>110</b>mm de alto</span><span><b>82</b>de ancho</span><span><b>60</b>de fondo</span><span><b>3</b>piezas</span></div>
+    <p class="bajar"><a href="descargas/NIMBO_carcasa.zip" download>Descargar los STL y el modelo OpenSCAD (ZIP, 0.3 MB)</a></p>
    </div>
   </div>
  </div>
@@ -574,17 +580,17 @@ footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lim
  <div class="wrap">
   <p class="eti">Alcance y siguiente paso</p>
   <h2>Lo que es hoy y hacia dónde puede crecer</h2>
-  <div class="alcance">
-   <div><h3>Alcance del prototipo</h3><ul class="lista">
-    <li><b>Un monitor para saber cuándo ventilar</b>Usa sensores de bajo costo con calibración práctica y cortes definidos por el equipo; no sustituye a un instrumento certificado.</li>
-    <li><b>Autónomo en lo esencial</b>Mide, muestra su cara y guarda su historial por sí solo; la página web y la IA funcionan con la computadora conectada.</li>
-   </ul></div>
-   <div><h3>Siguiente iteración</h3><ul class="lista">
-    <li><b>Conexión propia</b>Usar el Wi-Fi que ya trae el Wio Terminal para no depender de la computadora.</li>
-    <li><b>Más compacto y con batería</b>Una placa propia en lugar de protoboard y cables, para llevarlo de un cuarto a otro.</li>
-    <li><b>Más tiempo y más personas</b>Semanas de uso continuo y pruebas con usuarios que no lo conozcan.</li>
-   </ul></div>
-  </div>
+  <h3 class="sub3">Alcance del prototipo</h3>
+  <ul class="cards c2">
+   <li><b>Un monitor para saber cuándo ventilar</b>Usa sensores de bajo costo con calibración práctica y cortes definidos por el equipo; no sustituye a un instrumento certificado.</li>
+   <li><b>Autónomo en lo esencial</b>Mide, muestra su cara y guarda su historial por sí solo; la página web y la IA funcionan con la computadora conectada.</li>
+  </ul>
+  <h3 class="sub3">Siguiente iteración</h3>
+  <ul class="cards c3">
+   <li><b>Conexión propia</b>Usar el Wi-Fi que ya trae el Wio Terminal para no depender de la computadora.</li>
+   <li><b>Más compacto y con batería</b>Una placa propia en lugar de protoboard y cables, para llevarlo de un cuarto a otro.</li>
+   <li><b>Más tiempo y más personas</b>Semanas de uso continuo y pruebas con usuarios que no lo conozcan.</li>
+  </ul>
  </div>
 </section>
 
@@ -623,9 +629,7 @@ footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lim
      <li><b>Arrancar el programa</b>Python 3 y una clave gratuita de Gemini.</li>
     </ol>
     <p class="cap">Cada paso tiene su guía en la carpeta <b>guias/</b>.</p>
-   </div>
-  </div>
-  <details class="refs"><summary>Referencias</summary><ol>
+    <details class="refs"><summary>Referencias</summary><ol>
    <li>NOAA Global Monitoring Laboratory. Trends in atmospheric carbon dioxide: global monthly mean. <a href="https://gml.noaa.gov/ccgg/trends/global.html" target="_blank" rel="noopener">Abrir ↗</a></li>
    <li>Satish, U., Mendell, M. J., Shekhar, K., Hotchi, T., Sullivan, D., Streufert, S. y Fisk, W. J. (2012). Is CO₂ an indoor pollutant? Direct effects of low-to-moderate CO₂ concentrations on human decision-making performance. <i>Environmental Health Perspectives</i>, 120(12), 1671–1677. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3548274/" target="_blank" rel="noopener">Abrir ↗</a></li>
    <li>Zhang, X., Wargocki, P., Lian, Z. y Thyregod, C. (2017). Effects of exposure to carbon dioxide and bioeffluents on perceived air quality, self-assessed acute health symptoms, and cognitive performance. <i>Indoor Air</i>, 27(1), 47–64. <a href="https://orbit.dtu.dk/en/publications/effects-of-exposure-to-carbon-dioxide-and-bioeffluents-on-perceiv/" target="_blank" rel="noopener">Abrir ↗</a></li>
@@ -637,6 +641,8 @@ footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lim
    <li>EPA. A brief guide to mold, moisture and your home. <a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener">Abrir ↗</a></li>
    <li>EPA. Volatile organic compounds’ impact on indoor air quality. <a href="https://www.epa.gov/indoor-air-quality-iaq/volatile-organic-compounds-impact-indoor-air-quality" target="_blank" rel="noopener">Abrir ↗</a></li>
   </ol></details>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -715,9 +721,9 @@ const TRAMOS = [[400,650,L],[650,1000,"#E5F2A6"],[1000,1500,M],[1500,2000,"#F6A8
 document.getElementById("barraco2").innerHTML = TRAMOS.map(([a,b,c]) => `<i style="width:${pct(b)-pct(a)}%;background:${c}"></i>`).join("");
 const MARCAS = [
  [425,"425","aire exterior",""],
- [1000,"1000","referencia de buena ventilación","alto"],
+ [1000,"1000","referencia de buena ventilación",""],
  [1300,"> 1000","frecuente en salones de clase",""],
- [2500,"2500","nivel más alto del estudio de 2012","alto"]
+ [2500,"2500","nivel más alto del estudio de 2012",""]
 ];
 document.getElementById("marcas").innerHTML = MARCAS.map(([v,t,d,c]) => `<div class="mk ${c}" style="left:${Math.min(pct(v),92)}%"><b>${t}</b><span>${d}</span></div>`).join("");
 
