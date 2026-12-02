@@ -8,7 +8,7 @@ Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida
 
 Proyecto de Ingeniería 1 · Ingeniería en Sistemas Computacionales · Prof. Rafael Pérez Aguirre · IDIT, IBERO Puebla
 
-**Sitio del proyecto:** https://friday-v.github.io/nimbo-monitor-ambiental/
+**Sitio del proyecto:** [friday-v.github.io/nimbo-monitor-ambiental](https://friday-v.github.io/nimbo-monitor-ambiental/)
 
 ## Qué hay aquí
 
@@ -16,13 +16,13 @@ Proyecto de Ingeniería 1 · Ingeniería en Sistemas Computacionales · Prof. Ra
 |---|---|
 | [`BITACORA.md`](BITACORA.md) | Cómo desarrollamos NIMBO: pruebas, problemas y decisiones |
 | [`guias/`](guias/) | Cómo reproducirlo, en 4 pasos |
-| `firmware/` | Programa del Wio Terminal: la versión final (4.6) y las anteriores |
-| `carcasa/` | Modelos 3D para imprimir (STL) y el modelo editable (OpenSCAD) |
-| `pc/` | Programa de la computadora: registro, página web y chat |
-| `datos/` | Lecturas registradas y los scripts que calculan las cifras |
-| `fotos/` | Fotos del proceso, por etapa |
-| `docs/` | El sitio web |
-| `actividades_de_clase/` | Trabajos de la materia y la propuesta inicial de NIMBO |
+| [`firmware/`](firmware/) | Programa del Wio Terminal: la versión final (4.6) y las anteriores |
+| [`carcasa/`](carcasa/) | Modelos 3D para imprimir (STL) y el modelo editable (OpenSCAD) |
+| [`pc/`](pc/) | Programa de la computadora: registro, página web y chat |
+| [`datos/`](datos/) | Lecturas registradas y los scripts que calculan las cifras |
+| [`fotos/`](fotos/) | Fotos del proceso, por etapa |
+| [`docs/`](docs/) | El sitio web |
+| [`actividades_de_clase/`](actividades_de_clase/) | Trabajos de la materia y la propuesta inicial de NIMBO |
 
 ## Cómo funciona
 
