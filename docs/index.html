@@ -24,7 +24,7 @@ h1,h2,h3{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;l
 h2{font-size:clamp(32px,4.2vw,52px);max-width:22ch;text-wrap:balance}
 h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
 .band{padding:clamp(56px,7vw,104px) max(5vw,18px);position:relative}
-@media(min-width:960px){.band{min-height:100svh;display:grid;align-content:center}}
+@media(min-width:960px){#inicio{min-height:100svh;display:grid;align-content:center}}
 .wrap{max-width:1240px;margin:0 auto;width:100%}
 .osc{background:var(--neg);color:var(--marfil)}
 .cla{background:var(--pla);color:var(--tinta)}
@@ -251,7 +251,6 @@ nav.dots a:hover span,nav.dots a:focus-visible span{opacity:1}
 .vley{font-size:13px;color:var(--gris);margin-top:10px}.vley i{display:inline-block;width:2px;height:12px;background:var(--rojo);margin:0 6px -1px 0}
 
 /* alcance */
-#sigue{min-height:auto}
 .alcance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:34px}
 @media(max-width:860px){.alcance{grid-template-columns:minmax(0,1fr)}}
 .alcance h3{font-size:17px;color:var(--lima);margin-bottom:6px}
@@ -294,8 +293,11 @@ details.refs a{color:#2E5A46;white-space:nowrap}
 .lb p{color:var(--marfil);font-size:14px;margin-top:10px;text-align:center;max-width:80ch}
 .lb button{position:absolute;top:16px;right:18px;font:inherit;font-size:15px;background:transparent;color:var(--marfil);border:1px solid var(--tenue);border-radius:99px;padding:6px 14px;cursor:pointer}
 footer{padding:28px max(5vw,18px);background:var(--neg);color:var(--tenue);font-size:13.5px;line-height:1.6;border-top:1px solid #1F2A24}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-footer a{color:var(--marfil)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer .f1{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+footer .f1 b{font-family:"Space Grotesk",sans-serif;color:var(--marfil);font-size:15px;letter-spacing:.04em}
+footer .f2{display:flex;gap:20px}
+footer a{color:var(--marfil);text-decoration:none}footer a:hover{color:var(--lima)}
 @media(max-width:600px){.nota5{grid-template-columns:minmax(0,1fr);gap:6px}.cols3{grid-template-columns:minmax(0,1fr)}.umbrales b{font-size:19px}}
 </style>
 </head>
@@ -315,7 +317,7 @@ footer a{color:var(--marfil)}
    <div class="chips" aria-label="Lo que mide">
     <span style="color:var(--lima)">CO₂</span><span style="color:var(--coral)">Partículas</span><span style="color:var(--turq)">Temperatura</span><span style="color:var(--turq)">Humedad</span><span style="color:var(--marfil)">Vapores (TVOC)</span>
    </div>
-   <p class="equipo">Prototipo funcional · Proyecto de Ingeniería 1<br><b>Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida</b></p>
+   <p class="equipo"><b>Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida</b><br>Proyecto de Ingeniería 1 · Ingeniería en Sistemas Computacionales · Prof. Rafael Pérez Aguirre · IDIT, IBERO Puebla</p>
    <p class="pista"><kbd>→</kbd> para avanzar</p>
   </div>
   <figure class="hfoto"><svg class="hero-nimbo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 390" role="img" aria-label="NIMBO cambiando de cara: sonrisa, risa, ¡ya! y dormido"><style>.cara{transform-box:view-box;transform-origin:146px 160px;animation:turno 12s infinite}
@@ -518,7 +520,7 @@ footer a{color:var(--marfil)}
   <p class="eti">Diseño y construcción</p>
   <h2>Una carcasa hecha a la medida de cada componente</h2>
   <ol class="proceso">
-   <li><b>Medir</b>Cada sensor con sus cables, sobre el modelo 3D oficial del Wio Terminal.</li>
+   <li><b>Medir</b>Cada componente con sus cables, junto con nuestro modelo inicial y el modelo oficial del Wio Terminal.</li>
    <li><b>Modelar</b>Modelo paramétrico en OpenSCAD que comprueba solo que todo cabe.</li>
    <li><b>Imprimir</b>PLA+ blanco en una Prusa MK4S, con balsa; botones en PLA+ rojo.</li>
    <li><b>Armar</b>Clips para el Wio, ranuras para los sensores y tornillos M3.</li>
@@ -593,7 +595,7 @@ footer a{color:var(--marfil)}
   <h2>Todo el material, abierto para consultar</h2>
   <p class="lead">El código, los modelos 3D, los datos de las pruebas y la bitácora que cuenta paso a paso cómo desarrollamos NIMBO.</p>
   <div class="links">
-   <a class="lk prim" href="descargas/NIMBO_completo.zip" download><span class="t">Proyecto completo</span><span class="ds">Firmware, programa, carcasa, guías, bitácora, datos y fotos</span><span class="m">ZIP · 8.4 MB</span></a>
+   <a class="lk prim" href="descargas/NIMBO_completo.zip" download><span class="t">Proyecto completo</span><span class="ds">Firmware, programa, carcasa, guías, bitácora, datos y fotos</span><span class="m">ZIP · 8.8 MB</span></a>
    <a class="lk" href="bitacora.html"><span class="t">Bitácora y reporte</span><span class="ds">Pruebas, decisiones, calibración y criterios de clasificación</span><span class="m">Página</span></a>
    <a class="lk" href="descargas/NIMBO_carcasa.zip" download><span class="t">Modelos 3D</span><span class="ds">STL para imprimir y modelo OpenSCAD editable</span><span class="m">ZIP · 0.3 MB</span></a>
    <a class="lk" id="repo" href="#" hidden><span class="t">Repositorio en GitHub</span><span class="ds">El código y su historial de cambios</span><span class="m">GitHub</span></a>
@@ -641,9 +643,8 @@ footer a{color:var(--marfil)}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="lbx">Cerrar ✕</button><figure><img id="lbimg" alt=""><p id="lbcap"></p></figure></div>
 
 <footer><div class="wrap">
- <span>NIMBO · Gómez Bravo López Sofía, Grande Montalvo Michel, Velázquez Anaya Frida · Proyecto de Ingeniería 1</span>
- <span><a href="bitacora.html">Bitácora</a> · <a href="descargas/NIMBO_completo.zip" download>Proyecto completo (ZIP)</a> · <a href="descargas/NIMBO_carcasa.zip" download>Modelos 3D (ZIP)</a></span>
- <span>Desarrollado con apoyo de Claude (Anthropic); el chat de NIMBO usa Gemini (Google).</span>
+ <div class="f1"><b>NIMBO</b><span>Ingeniería en Sistemas Computacionales · Proyecto de Ingeniería 1</span><span>Prof. Rafael Pérez Aguirre · IDIT, IBERO Puebla</span></div>
+ <nav class="f2" aria-label="Enlaces"><a href="bitacora.html">Bitácora</a><a href="https://github.com/Friday-V/nimbo-monitor-ambiental">Repositorio en GitHub</a></nav>
 </div></footer>
 
 <script>

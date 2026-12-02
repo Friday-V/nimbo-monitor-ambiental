@@ -4,7 +4,9 @@
 
 NIMBO es un monitor de calidad del aire para interiores con forma de mascota de escritorio. Mide CO₂, partículas, temperatura, humedad y vapores (TVOC), y lo muestra con una cara cuyos ojos cambian de color según el estado del aire. Reacciona a toques, a la inclinación y a la voz. Conectado por USB, guarda sus lecturas y las muestra en una página web con gráficas y un chat con IA.
 
-Proyecto de Ingeniería 1 · Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida
+Gómez Bravo López Sofía · Grande Montalvo Michel · Velázquez Anaya Frida
+
+Proyecto de Ingeniería 1 · Ingeniería en Sistemas Computacionales · Prof. Rafael Pérez Aguirre · IDIT, IBERO Puebla
 
 **Sitio del proyecto:** https://friday-v.github.io/nimbo-monitor-ambiental/
 
@@ -20,7 +22,7 @@ Proyecto de Ingeniería 1 · Gómez Bravo López Sofía · Grande Montalvo Miche
 | `datos/` | Lecturas registradas y los scripts que calculan las cifras |
 | `fotos/` | Fotos del proceso, por etapa |
 | `docs/` | El sitio web |
-| `actividades_de_clase/` | Trabajos de la materia que no son parte de NIMBO |
+| `actividades_de_clase/` | Trabajos de la materia y la propuesta inicial de NIMBO |
 
 ## Cómo funciona
 
